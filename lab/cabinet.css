@@ -1,0 +1,23 @@
+body{background:radial-gradient(ellipse at 50% 35%,#392822 0,#1d1616 48%,#100e10 85%);color:#f7e7c7}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;border-bottom:1px solid #977d4a47;max-width:1700px;margin:auto}header small{display:none}header h1{font-size:clamp(23px,2.4vw,36px);margin:0}nav button{font-size:16px}main{max-width:1500px;padding:0 12px 20px}
+footer{padding:10px 0 15px;opacity:.67}footer small{letter-spacing:1px;font-size:10px}
+#museum{position:relative;max-width:1350px;margin:0 auto}
+#vault{width:100%;height:clamp(450px,calc(100svh - 221px),1050px);position:relative;touch-action:pan-y;overflow:hidden}
+#vault canvas{width:100%;height:100%;border-radius:0;box-shadow:none;transform:none;position:absolute;inset:0;cursor:grab}#vault canvas:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;letter-spacing:3px;font-size:12px;color:#dab77f}
+#tools,.rail{display:flex;justify-content:center;align-items:center;gap:12px}#tools{padding-top:14px}#museum button,#museum select{font-size:15px;padding:9px 16px}
+#museum #open{background:linear-gradient(120deg,#efd2a1,#c69755);border:1px solid #ffd08c;color:#271409;min-width:139px}#museum #open:hover{filter:brightness(1.13)}
+.rail{margin-top:0}.rail span{min-width:128px}.rail button{border-radius:25px}#help{color:#c6af96;font-size:14px;margin:10px auto 0}
+#museum .hiddenlinks{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#museum .hiddenlinks:focus-within{position:relative;width:auto;height:auto;clip-path:none}
+main:has(.pairs),main:has(.draw){padding-top:36px}
+@media(max-width:720px){header{flex-direction:column;gap:9px;padding:13px 0 8px}nav button{font-size:14px;padding:8px 11px}#tools{gap:6px;padding-top:10px}#museum button,#museum select{font-size:14px;padding:8px 9px}#museum #open{min-width:104px}#vault{height:min(145vw,calc(100svh - 249px));min-height:320px}main{padding:0 3px 12px}#help{font-size:13px}#tools select{max-width:40vw}footer small{font-size:8px}#museum .tag{font-size:10px}}
+#vault{margin:11px auto 0;border-radius:9px;box-shadow:0 10px 24px #0006,0 0 0 1px #b58b5055;height:clamp(450px,calc(100svh - 243px),1050px)}
+#museum{position:relative}
+#optics{margin:0 auto 0;max-width:780px;font:14px Georgia,serif}
+#optics summary{padding:10px 0 2px}
+#optics div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 19px}
+#optics label{gap:7px;display:flex;margin:8px 0;align-items:center}
+#optics input[type=range]{width:88px}#optics input[type=checkbox]{width:18px}
+@media(max-width:720px){#vault{height:min(145vw,calc(100svh - 278px));min-height:320px}#optics label{margin:4px 0}#optics div{padding-top:6px;gap:4px 12px}}
+
+#vault{touch-action:none}#tools{flex-wrap:wrap}#bar button{padding:9px 11px}#optics div{gap:7px 12px}@media(max-width:720px){#tools{gap:4px}#museum #tools button,#museum #tools select{font-size:13px;padding:8px 7px}#museum #open{min-width:0}#bar button{padding:8px 7px;font-size:13px}}
