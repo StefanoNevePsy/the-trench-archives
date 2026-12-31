@@ -26,13 +26,44 @@ main:has(.pairs),main:has(.draw){padding-top:36px}
 #optics input[type=range]{width:88px}#optics input[type=checkbox]{width:18px}
 @media(max-width:720px){#vault{height:min(145vw,calc(100svh - 278px));min-height:320px}#optics label{margin:4px 0}#optics div{padding-top:6px;gap:4px 12px}}
 
-#vault{touch-action:none}#tools{flex-wrap:wrap}#bar button{padding:9px 11px}#optics div{gap:7px 12px}@media(max-width:720px){#tools{gap:4px}#museum #tools button,#museum #tools select{font-size:13px;padding:8px 7px}#museum #open{min-width:0}#bar button{padding:8px 7px;font-size:13px}}</style>
-<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Abbinamenti</button></nav></header><main></main>
+#vault{touch-action:none}#tools{flex-wrap:wrap}#bar button{padding:9px 11px}#optics div{gap:7px 12px}@media(max-width:720px){#tools{gap:4px}#museum #tools button,#museum #tools select{font-size:13px;padding:8px 7px}#museum #open{min-width:0}#bar button{padding:8px 7px;font-size:13px}}
+#focusCard{position:absolute;z-index:11;left:12px;top:10px;background:#1a1412df;font-size:14px;min-height:40px}
+#note{top:62px;left:14px;pointer-events:none}
+dialog.solo[open]{display:block;overflow:hidden}
+.solo aside,.solo #bar,.solo #note,.solo>.x{display:none}
+.solo #studio{height:100dvh;width:100vw}
+.solo #focusCard{opacity:.55;padding:7px;top:max(env(safe-area-inset-top),6px);left:6px}
+.solo #focusCard:hover,.solo #focusCard:focus-visible{opacity:1}
+#atlas[open]{display:block;overflow:hidden;background:#130f0d}
+#mapView{width:100%;height:100dvh;overflow:hidden;cursor:grab}
+#mapView img{width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.mapBar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#141112ee;border-radius:20px}
+.games{padding:18px 0}.games p{margin:13px auto}
+.memory{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(5px,1vw,12px);max-width:min(95vw,calc(var(--cols)*min(12vh,115px)));margin:auto}
+.memory button,.prize{padding:0;overflow:hidden;border-radius:6px;line-height:0;box-shadow:0 6px 16px #0006}
+.memory img,.prize img{width:100%;aspect-ratio:7/12;display:block}
+.memory .found{opacity:.56;border-color:#ffe0a2}.prize{width:min(17vw,92px)}
+.quiz{display:flex;gap:20px;align-items:center;justify-content:center}
+.quiz img{width:min(40vw,25vh,220px);border-radius:8px;box-shadow:0 9px 30px #0009}
+.quiz div{display:grid;gap:9px}.quiz button{min-height:44px}
+.quiz .correct{background:#30462d;color:#fff4ab}.quiz .wrong{background:#6e2020}
+.draw{flex-wrap:wrap}.games .pairs{gap:7px;margin:12px auto}.games .pairs button{min-height:44px;padding:8px}
+@media(max-width:720px){.games button,.games select{font-size:14px}.games .line{gap:5px}.games{padding:12px 6px}.memory{max-width:96vw}.quiz{gap:10px}#bar button{min-height:40px;padding:7px 8px}#museum .rail button{padding:9px 12px}.draw article{min-width:28%}}
+@media(max-height:500px) and (orientation:landscape){dialog[open]:not(.solo):not(#atlas){display:grid;grid-template-columns:1fr 40vw}#studio,aside{height:100dvh}aside{padding:55px 12px 15px}#bar button{font-size:12px;padding:7px}#note{display:none}}
+@media(prefers-reduced-motion:no-preference){.memory button:disabled:not(.found) img,.draw button img:not([alt^="Scopri"]){animation:unseal .28s ease-out}@keyframes unseal{from{transform:perspective(500px) rotateY(80deg);filter:brightness(.5)}}}
+body:has(dialog.solo[open]) > :is(header,main,footer){visibility:hidden}
+#focusCard,#focusCard[aria-pressed=true]{color:#ffebbe}
+#focusCard:hover{color:#ffebbe}
+.solo #focusCard{opacity:.83}
+#mapView img{position:static;border-radius:0;box-shadow:none}
+#studio,#vault,#mapView{user-select:none;-webkit-touch-callout:none}
+</style>
+<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button></nav></header><main></main>
 <style>
 dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);background:#151314;text-align:left}#studio{position:relative;overflow:hidden;height:100dvh;touch-action:none;cursor:grab;background:radial-gradient(#47352b,#100c0b)}#studio:active{cursor:grabbing}#studio canvas{position:static;transform:none;width:100%;height:100%;box-shadow:none;border-radius:0}#studio img{width:84%;height:90%;margin:4% 8%;object-fit:contain}aside{width:auto;padding:40px 30px;height:100dvh;overflow:auto;border-left:1px solid #795737;box-shadow:-15px 0 42px #0006}#bar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;background:#141112de;padding:5px;border:1px solid #957a51;border-radius:25px}#bar button{font-size:15px;border:none;border-radius:20px;background:none;padding:9px 16px}#bar button.on,#bar button:hover{background:#efd5a1;color:#201511}#note{position:absolute;top:17px;left:18px;font:11px system-ui;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 6px black;color:#ffe7c0}#note:empty{display:none}aside h2{margin-top:13px;font-size:33px}aside label,aside p{font-size:16px}aside input{width:49%}aside select{padding:7px;font-size:15px}aside label{align-items:center}details{margin-top:20px}summary{cursor:pointer;color:#deb877}#options{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#options button{padding:8px;font-size:15px}.x{background:#1b1414b0;padding:7px 12px}.shelf{max-width:722px;margin:auto}#case{max-width:790px}#case:has(#doors:not(.open)){height:min(63vh,630px);min-height:320px}#case:has(#doors:not(.open)) .shelf{display:none}#doors img{max-height:85%;max-width:95%;width:auto;object-fit:contain}#doors div{min-height:0;display:flex;justify-content:center}#case:has(.open){overflow:clip}#doors.open{visibility:hidden;transition:visibility 0s 1s}#doors.open div{transform:rotateY(-86deg)}#doors.open div+div{transform:rotateY(86deg)}
 @media(max-width:760px){dialog[open]{display:block}#studio{height:61svh}aside{height:auto;padding:19px;border:none}aside h2{font-size:26px;margin:6px 0 12px}#bar{bottom:6px}#bar button{padding:8px 13px}#note{font-size:9px;left:9px;top:12px}#options button{font-size:14px}#case:has(#doors:not(.open)){height:52svh}#doors img{width:92%}}
 </style>
-<dialog><button class="x" onclick="dlg.close()">Chiudi ×</button>
+<dialog aria-label="Esamina carta"><button id="focusCard" onclick="focusView()" aria-pressed="false">⛶ Solo carta</button><button class="x" onclick="dlg.close()">Chiudi ×</button>
 <div id="studio"><div id="note"></div><div id="bar"><button id="tilt" class="on" onclick="tool(0)">Inclina</button><button id="lamp" onclick="tool(1)">Luce</button><button id="moveCard" onclick="tool(2)">Sposta</button><button onclick="flip()">Gira</button><button onclick="reset()">Centra</button></div></div>
 <aside><small id="meta"></small><h2 id="name"></h2>
 <div id="options"><button onclick="step(-1)">←</button><button onclick="step(1)">→</button><button id="compare" onclick="compare()">Solo inchiostro</button><button id="showMask" onclick="mask()">Maschera</button></div>
@@ -47,7 +78,7 @@ dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);backgroun
 <label>Rilievo<input id="height" type="range" min="0" max="100" value="42"></label>
 <label>Micrograffi<input id="wear" type="range" min="0" max="100" value="32"></label>
 <button onclick="defaults()">Ripristina materiali</button></details>
-<hr><div id="meaning"></div><p style="font-size:13px">Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></aside></dialog>
+<hr><div id="meaning"></div><p style="font-size:13px">Tieni premuto e rilascia per girare. Doppio tocco per ingrandire o tornare al centro. F per lo schermo intero, G per girare, frecce per cambiare carta e 0 per centrare. Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></aside></dialog>
 <script>/*The MIT License
 
 Copyright © 2010-2024 three.js authors
@@ -3918,19 +3949,18 @@ void main() {
 
 const D=[["The Runaway","Il Matto","Partire","Il sentiero scompare nella nebbia. La prima scelta è lasciare il bordo della rupe.","Quale piccolo passo puoi fare senza conoscere l’intero percorso?","0",0],["The Torchbearer","Il Mago","Iniziativa","La torcia trasforma un’intenzione in un segnale che anche gli altri possono vedere.","Quale risorsa hai già a portata di mano?","I",0],["The Silent One","La Papessa","Ascolto","Le falene si orientano nella penombra. Il silenzio lascia emergere ciò che il rumore copre.","Che cosa noti se rimandi la risposta?","II",0],["The Mother of Trench","L’Imperatrice","Cura","Dalle mani della figura scorrono due fiumi. Anche una valle inospitale può diventare fertile.","Che cosa cresce grazie alla tua attenzione?","III",0],["Nico","L’Imperatore","Autorità","Il trono protegge chi lo occupa e al tempo stesso ne limita i movimenti.","Dove ti serve un confine più chiaro?","IV",1],["The Bishops","Il Papa","Tradizione","Le vesti uguali rendono visibile il peso delle regole condivise dentro Dema.","Quale regola sceglieresti ancora oggi?","V",1],["The Banditos","Gli Amanti","Alleanza","Due persone guardano lo stesso orizzonte. Il nastro giallo rende riconoscibile la loro scelta.","Con chi vuoi condividere la prossima decisione?","VI",0],["The Jumpsuit","Il Carro","Direzione","La tuta prende il vento sopra la strada. La protezione acquista senso quando permette di muoversi.","In quale direzione vuoi investire le tue energie?","VII",0],["Strength in Yellow","La Forza","Gentilezza","La mano si posa sulla criniera. La forza del leone resta intatta nell’abbraccio.","Dove potresti allentare la presa?","VIII",0],["Clancy","L’Eremita","Identità","Tra la maschera e le mura rimane uno spazio in cui scegliere la propria voce.","Quale pensiero riconosci come davvero tuo?","IX",1],["The Cycle","La Ruota della Fortuna","Ricorrenza","Il serpente racchiude Dema nel suo giro. Riconoscere il ritorno può cambiare il passaggio successivo.","Qual è il primo segnale di una sequenza che conosci?","X",1],["The Trial","La Giustizia","Responsabilità","Una piuma e una pietra chiedono un criterio di misura prima che si possa emettere un giudizio.","Quale elemento hai pesato troppo poco?","XI",1],["The Seized","L’Appeso","Sospensione","Visto a testa in giù, il paesaggio cambia. I fili rendono visibili le forze che trattengono la figura.","Che cosa puoi ancora scegliere mentre aspetti?","XII",1],["The Vessel","La Morte","Trasformazione","I fiori spuntano da ciò che è finito. La farfalla attraversa il confine tra due forme.","A cosa puoi lasciare spazio chiudendo una fase?","XIII",0],["The Strait","La Temperanza","Equilibrio","Il flusso tra le coppe richiede continui aggiustamenti, come una traversata nello stretto.","Quali due esigenze puoi dosare diversamente?","XIV",0],["Blurryface","Il Diavolo","Vincolo","La paura prende un volto e sembra parlare con una voce propria.","Quale timore sta decidendo al posto tuo?","XV",1],["Dema","La Torre","Rottura","Una faglia gialla attraversa le mura concentriche. Dove cede la pietra appare un varco.","Quale possibilità è diventata visibile dopo un cambiamento?","XVI",1],["The Torch","La Stella","Fiducia","Una luce vicina e una lontana offrono due punti per orientarsi nel buio.","Che cosa ti aiuta a ritrovare la direzione?","XVII",0],["The Vulture","La Luna","Ambiguità","Alla luce della luna l’avvoltoio può sembrare un guardiano oppure una minaccia.","Che cosa hai osservato e che cosa hai dedotto?","XVIII",1],["The Outside","Il Sole","Chiarezza","Oltre il recinto il sole restituisce profondità al paesaggio e rende visibili altri sentieri.","Che cosa appare più semplice alla luce del giorno?","XIX",0],["Paladin Strait","Il Giudizio","Richiamo","Il suono attraversa lo stretto. Chi è sulla barca deve decidere come rispondere.","A quale invito vuoi dare una risposta?","XX",0],["The Breach","Il Mondo","Compimento","Il varco forma un cerchio attorno all’orizzonte. La fine del viaggio cambia il senso della partenza.","Che cosa vuoi portare con te nel ciclo successivo?","XXI",1]],A=[["cards/00-thumb.webp","cards/00-face.webp","lab/packed/0.webp"],["cards/01-thumb.webp","cards/01-face.webp","lab/packed/1.webp"],["cards/02-thumb.webp","cards/02-face.webp","lab/packed/2.webp"],["cards/03-thumb.webp","cards/03-face.webp","lab/packed/3.webp"],["cards/04-thumb.webp","cards/04-face.webp","lab/packed/4.webp"],["cards/05-thumb.webp","cards/05-face.webp","lab/packed/5.webp"],["cards/06-thumb.webp","cards/06-face.webp","lab/packed/6.webp"],["cards/07-thumb.webp","cards/07-face.webp","lab/packed/7.webp"],["cards/08-thumb.webp","cards/08-face.webp","lab/packed/8.webp"],["cards/09-thumb.webp","cards/09-face.webp","lab/packed/9.webp"],["cards/10-thumb.webp","cards/10-face.webp","lab/packed/10.webp"],["cards/11-thumb.webp","cards/11-face.webp","lab/packed/11.webp"],["cards/12-thumb.webp","cards/12-face.webp","lab/packed/12.webp"],["cards/13-thumb.webp","cards/13-face.webp","lab/packed/13.webp"],["cards/14-thumb.webp","cards/14-face.webp","lab/packed/14.webp"],["cards/15-thumb.webp","cards/15-face.webp","lab/packed/15.webp"],["cards/16-thumb.webp","cards/16-face.webp","lab/packed/16.webp"],["cards/17-thumb.webp","cards/17-face.webp","lab/packed/17.webp"],["cards/18-thumb.webp","cards/18-face.webp","lab/packed/18.webp"],["cards/19-thumb.webp","cards/19-face.webp","lab/packed/19.webp"],["cards/20-thumb.webp","cards/20-face.webp","lab/packed/20.webp"],["cards/21-thumb.webp","cards/21-face.webp","lab/packed/21.webp"],["cards/22-thumb.webp","cards/22-face.webp","lab/packed/22.webp"],["cards/23-thumb.webp","cards/23-face.webp","lab/packed/23.webp"]],$=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),all=D.map((_,i)=>i),shuf=a=>{a=[...a];for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 let opened=false,section=0,group=0,pg=0,ids=all,current=0,draw=[],shown=[],pairs=[],left=-1,right=-1,matched=[],tries=0
-function page(s){section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s));if(!s)gallery();else if(s===1){if(!draw.length)deal(3);else reading()}else if(!pairs.length)game();else board()}
+function page(s){
+ section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s))
+ if(!s)gallery()
+ else if(s===1){if(!draw.length)deal(3);else reading()}
+ else games()
+}
 function oldGallery(){
 ids=all.filter(i=>!group||D[i][6]===group-1)
 let n=matchMedia('(max-width:720px)').matches?6:8,total=Math.ceil(ids.length/n);pg=Math.min(pg,total-1)
 main.innerHTML='<div class="line"><select aria-label="Sezione" onchange="group=+this.value;pg=0;gallery()">'+['Tutti gli arcani','Oro · Trench','Rubino · Dema'].map((a,i)=>'<option value="'+i+'" '+(i===group?'selected':'')+'>'+a+'</option>').join('')+'</select><button id="open" onclick="doors()">'+(opened?'Chiudi':'Apri')+' la teca</button></div><div id="case"><div class="shelf" '+(opened?'':'inert')+'>'+ids.slice(n*pg,n*(pg+1)).map(i=>'<button class="tile" onclick="inspect('+i+')"><img alt="'+D[i][0]+'" src="'+A[i][0]+'"></button>').join('')+'</div><div id="doors" class="'+(opened?'open':'')+'" onclick="doors()"><div><img alt="" src="'+A[22][0]+'"></div><div><img alt="" src="'+A[23][0]+'"></div></div></div><div class="line"><button onclick="pg=(pg+'+total+'-1)%'+total+';gallery()">←</button><span class="tag">Ripiano '+(pg+1)+' / '+total+'</span><button onclick="pg=(pg+1)%'+total+';gallery()">→</button></div>'}
 function oldDoors(){opened=!opened;$('#doors').classList.toggle('open',opened);$('.shelf').inert=!opened;$('#open').textContent=(opened?'Chiudi':'Apri')+' la teca'}
-function deal(n){draw=shuf(all).slice(0,n);shown=[];reading()}
-function reading(){ids=draw.filter(i=>shown.includes(i));main.innerHTML='<h2>Il tavolo di lettura</h2><p>Pensa a una situazione. Scopri le carte e usa le domande come spunti di riflessione. Le interpretazioni sono originali e simboliche.</p><div class="line"><button onclick="deal(1)">Una carta</button><button onclick="deal(3)">Tre carte</button><button onclick="deal(draw.length)">Rimescola</button></div><div class="draw">'+draw.map((i,j)=>'<article><small>'+(draw.length===1?'Focus':['Situazione','Ostacolo','Risorsa'][j])+'</small><button onclick="reveal('+i+')"><img alt="'+(shown.includes(i)?D[i][0]:'Scopri')+'" src="'+A[shown.includes(i)?i:22][0]+'"></button>'+(shown.includes(i)?'<em>'+D[i][2]+'</em><p>'+D[i][4]+'</p>':'')+'</article>').join('')+'</div><p>Tocca di nuovo una carta scoperta per esaminarla.</p>'}
-function reveal(i){if(shown.includes(i))inspect(i);else{shown.push(i);reading()}}
-function game(){pairs=shuf(all).slice(0,5);ids=shuf(pairs);matched=[];tries=0;left=right=-1;board()}
-function board(msg=''){main.innerHTML='<h2>Cinque corrispondenze</h2><p>Abbina un Arcano tradizionale al suo nome in Trench.</p><div class="tag">'+matched.length+' / 5　·　Tentativi '+tries+'</div><div class="pairs">'+pairs.map((a,j)=>[a,ids[j]].map((i,k)=>'<button '+(matched.includes(i)?'disabled':'')+' class="'+((k?right:left)===i?'on':'')+'" onclick="pick('+i+','+k+')">'+D[i][1-k]+'</button>').join('')).join('')+'</div><p aria-live="polite">'+(matched.length===5?'Tutte le coppie trovate!':msg)+'</p><button onclick="game()">Nuova partita</button>'}
-function pick(i,k){if(k)right=i;else left=i;if(left<0||right<0)return board();tries++;let ok=left===right;if(ok)matched.push(left);left=right=-1;board(ok?'Coppia trovata':'Riprova')}
-const MAPS=["lab/maps/Fingerprints009.webp","lab/maps/Scratches005.webp","lab/maps/american_walnut_veneer-diff.webp","lab/maps/american_walnut_veneer-nor_gl.webp","lab/maps/american_walnut_veneer-rough.webp","lab/maps/brown_leather-diff.webp","lab/maps/brown_leather-nor_gl.webp","lab/maps/brown_leather-rough.webp"];let mode=0,show=false,opaque=false,renderer,scene,cam,obj,key,fill,desk,shadow,env,init,pending=0,level=2,serial=0,front,back,flat,quality=0
+const MAPS=["lab/maps/Fingerprints009.webp","lab/maps/Scratches005.webp","lab/maps/american_walnut_veneer-diff.webp","lab/maps/american_walnut_veneer-nor_gl.webp","lab/maps/american_walnut_veneer-rough.webp","lab/maps/brown_leather-diff.webp","lab/maps/brown_leather-nor_gl.webp","lab/maps/brown_leather-rough.webp"];const DEMA="lab/dema.png";let mode=0,show=false,opaque=false,renderer,scene,cam,obj,key,fill,desk,shadow,env,init,pending=0,level=2,serial=0,front,back,flat,quality=0
 const T=THREE,box=$('#studio'),num=k=>+$('#'+k).value/100,clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),coords={x:0,y:0,a:-.22,b:.55,f:0},target={...coords},pointers=new Map(),settings=['accent','power','frame','height','rough','wear','quality','preset'],U={}
 for(let k of ['accent','frame','rough','wear','show'])U[k]={value:0}
 function note(msg){$('#note').textContent=msg}
@@ -3986,7 +4016,7 @@ let w=box.clientWidth,h=box.clientHeight;if(!w||!h)return
 let q=+$('#quality').value;level=q||(matchMedia('(pointer:coarse)').matches?2:3)
 let cap=[0,510000,1050000,1950000,3500000][level]
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1.25,Math.sqrt(cap/(w*h)),[0,1,1.5,2,2.5][level]));renderer.setSize(w,h,false)
-cam.aspect=w/h;cam.position.z=Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
+cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
 for(let face of [front,back])for(let t of [face.material.map,face.material.bumpMap])if(t){let a=Math.min(renderer.capabilities.getMaxAnisotropy(),[0,1,2,4,8][level]);if(t.anisotropy!==a){t.anisotropy=a;t.needsUpdate=true}}
 render()}
 function update(){
@@ -4022,19 +4052,9 @@ if(stamp!==serial){pair.forEach(clear);return}
 clear(front.material);clear(back.material);front.material=pair[0];back.material=pair[1];resize();update();renderer.domElement.style.visibility='visible'
 }catch(e){console.error(e);if(renderer)renderer.domElement.hidden=true;flat=new Image;flat.src=A[i][1];box.prepend(flat);status()}}
 dlg.onclose=()=>{serial++;pointers.clear();if(front){for(let f of [front,back]){clear(f.material);f.material=new T.MeshBasicMaterial()}}}
-const distance=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
-let pinch
-box.onpointerdown=e=>{if(e.target.closest('#bar'))return;box.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2)pinch=[distance(),num('zoom')]}
-box.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;let w=box.clientWidth,h=box.clientHeight
-if(pointers.size===2)$('#zoom').value=100*pinch[1]*distance()/Math.max(1,pinch[0])
-else if(mode){target.a=clamp(target.a+dx*3/w,-1.5,1.5);target.b=clamp(target.b-dy*3/h,-1.5,1.5)}
-else{target.x=clamp(target.x+dy*3/h,-1,1);target.y=clamp(target.y+dx*3/w,-1.25,1.25)}render()}
-box.onpointercancel=box.onpointerup=e=>pointers.delete(e.pointerId)
-box.onwheel=e=>{e.preventDefault();$('#zoom').value=100*num('zoom')-e.deltaY*.09;render()}
 $('aside').querySelectorAll('input,select').forEach(e=>e.oninput=()=>{if(e.id==='quality')resize();if(e.id==='accent')opaque=false;update()})
-window.onkeydown=e=>{if(!dlg.open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 let roomAssets
-function loadRoom(){return roomAssets??=Promise.all(MAPS.map(async (url,i)=>{let t=await tex(url);if(i===2||i===5)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(i>=2&&i<=4)t.repeat.set(2.4,1.4);return t}))}
+function loadRoom(){return roomAssets??=Promise.all([...MAPS,DEMA].map(async (url,i)=>{let t=await tex(url);if(i===2||i===5||i===8)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(i>=2&&i<=4)t.repeat.set(2.4,1.4);return t}))}
 let hdri=29,lampX=-52,cabZoom=100,patinaAmt=44,glassOn=true,controlPanel=false
 function mountControls(){
 let panel=document.createElement('details');panel.id='optics';panel.open=controlPanel
@@ -4062,7 +4082,7 @@ ids=all.filter(i=>!group||D[i][6]===group-1)
 const n=sizeCab(),pages=Math.ceil(ids.length/n)
 pg=Math.min(pg,pages-1);visibleIDs=ids.slice(pg*n,pg*n+n)
 if(!$('#museum')){
-main.innerHTML='<div id="museum"><div id="tools"><select aria-label="Collezione" onchange="group=+this.value;pg=0;gallery()">'+['Tutti · 22','Oro · 12','Rubino · 10'].map((l,i)=>'<option value="'+i+'" '+(i===group?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="open" onclick="doors()">Apri la teca</button><button onclick="centerCab()" aria-label="Vista frontale">Centra</button><button id="panCab" class="'+(dragPan?'on':'')+'" onclick="cabDrag()">Sposta</button></div><div id="vault"><div id="load">PREPARO LA TECA</div></div><div class="rail"><button aria-label="Ripiano precedente" onclick="shelf(-1)">←</button><span class="tag" id="count"></span><button aria-label="Ripiano successivo" onclick="shelf(1)">→</button></div><p id="help"></p><div class="hiddenlinks"></div></div>'
+main.innerHTML='<div id="museum"><div id="tools"><select aria-label="Collezione" onchange="group=+this.value;pg=0;gallery()">'+['Tutti · 22','Oro · 12','Rubino · 10'].map((l,i)=>'<option value="'+i+'" '+(i===group?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="open" onclick="doors()">Apri la teca</button><button onclick="centerCab()" aria-label="Vista frontale">Centra</button><button id="panCab" class="'+(dragPan?'on':'')+'" onclick="cabDrag()">Sposta</button></div><div id="vault"><div id="load">PREPARO LA TECA</div></div><div class="rail"><button aria-label="Ripiano precedente" onclick="shelf(-1)">←</button><span class="tag" id="count"></span><button aria-label="Ripiano successivo" onclick="shelf(1)">→</button><button onclick="showChart()">Mappa</button></div><p id="help"></p><div class="hiddenlinks"></div></div>'
 mountControls();observer?.disconnect();observer=new ResizeObserver(fitCab);observer.observe($('#vault'))
 }
 $('#count').textContent='Ripiano '+(pg+1)+' / '+pages
@@ -4420,19 +4440,11 @@ B(shelf,s*start,2.8,-5.45,.46,15,3.21);B(trim,s*start,2.8,-3.82,.044,15,.038)
 B(shelf,s*14,2.8,-5.45,.44,15,3.21)
 }
 // Framed archival map of Dema.
-const chart=painted(1024,768,(c,w,h)=>{
-c.fillStyle='#b29562';c.fillRect(0,0,w,h)
-for(let i=0;i<35000;i++){c.fillStyle=i%2?'#10090027':'#ffffdd23';c.fillRect(rnd()*w,rnd()*h,2,2)}
-c.strokeStyle='#483526';c.strokeRect(25,25,w-50,h-50);c.strokeRect(32,32,w-64,h-64)
-c.translate(512,382)
-for(let i=0;i<80;i++){c.beginPath();for(let x=-480;x<481;x+=6){let y=i*8.6-340+26*Math.sin(x*.024+i*.17)+13*Math.cos(x*.054)+rnd()*4;c.lineTo(x,y)}c.strokeStyle='#766143';c.stroke()}
-for(let r=290;r>45;r-=25){c.beginPath();c.arc(0,0,r,0,6.284);c.strokeStyle='#422921';c.lineWidth=r%2?2:5;c.stroke()}
-for(let i=0;i<9;i++){c.rotate(6.283/9);c.fillStyle='#691c16';c.fillRect(-13,188,26,26);c.fillRect(-1,30,2,253)}
-c.fillStyle='#311c10';c.font='29px serif';c.textAlign='center';c.fillText('D E M A',-365,-270)})
-P(standard(0xe0c7a6,0,.88,{map:chart,bumpMap:noise,bumpScale:.002}),0,3.04,-7.42,10.3,7.5)
+const chart=assetsX[8]
+P(standard(0xffe6bc,0,.91,{map:chart,bumpMap:noise,bumpScale:.002}),0,4.92,-7.42,10.3,9.22)
 for(let s of [-1,1]){
- B(shelf,s*5.25,3.04,-7.32,.29,8,.28);B(gold,s*5.14,3.04,-7.16,.058,7.6,.05)
- B(shelf,0,3.04+3.89*s,-7.32,10.7,.29,.28);B(gold,0,3.04+3.76*s,-7.16,10.27,.058,.05)
+ B(shelf,s*5.25,4.92,-7.32,.29,9.68,.28);B(gold,s*5.14,4.92,-7.16,.058,9.3,.05)
+ B(shelf,0,4.92+4.74*s,-7.32,10.7,.29,.28);B(gold,0,4.92+4.6*s,-7.16,10.27,.058,.05)
 }
 // Brass library lamp with pleated amber shade, ceramic vase and pressed specimens.
 const L=-half-3.27,lz=-1.24
@@ -4570,17 +4582,18 @@ return ray.intersectObjects(vit.slots.filter(f=>f.parent.visible),false)[0]?.obj
 }
 function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  const held=new Map();let moved=false,manual=false,px=0,py=0
+ let lastTap=null,downAt=0
  node.style.touchAction='none'
- function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit)}
+ function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit);if(node.id==='mapView')node.firstElementChild.style.transform='translate('+px*50+'%,'+(-py*50)+'%) scale('+value()+')'}
  function zoom(z,x=0,y=0){let a=value();set(z);let k=value()/a;px=x+(px-x)*k;py=y+(py-y)*k;sync();draw()}
  function pan(dx,dy){px+=2*dx/node.clientWidth;py-=2*dy/node.clientHeight;sync();draw()}
  function local(x,y){let r=node.getBoundingClientRect();return [2*(x-r.left)/r.width-1,1-2*(y-r.top)/r.height]}
- node.onwheel=e=>{if(e.target.closest('#bar'))return;e.preventDefault();let d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node.clientHeight:1)
+ node.onwheel=e=>{if(e.target.closest('button,#bar'))return;e.preventDefault();let d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node.clientHeight:1)
  if(e.shiftKey&&value()>1){pan(-e.deltaX||-d,0);return}
  zoom(value()*Math.exp(-d*(e.ctrlKey?.009:.0016)),...local(e.clientX,e.clientY))}
  node.oncontextmenu=e=>e.preventDefault()
- node.onpointerdown=e=>{if(e.target.closest('#bar'))return;node.setPointerCapture(e.pointerId)
- if(!held.size){moved=false;manual=e.button!==0||e.shiftKey||forced()}else moved=true
+ node.onpointerdown=e=>{if(e.target.closest('button,#bar'))return;node.setPointerCapture(e.pointerId)
+ if(!held.size){downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()}else {moved=true;manual=true}
  held.set(e.pointerId,[e.clientX,e.clientY])}
  node.onpointermove=e=>{let old=held.get(e.pointerId);if(!old){hover?.(e);return}
  let x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
@@ -4588,9 +4601,16 @@ function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  if(held.size===2){let b=[...held].find(([id])=>id!==e.pointerId)[1],prev=Math.hypot(old[0]-b[0],old[1]-b[1]);zoom(value()*Math.hypot(x-b[0],y-b[1])/Math.max(1,prev),...local((old[0]+b[0])/2,(old[1]+b[1])/2));pan(dx/2,dy/2)}
  else if(manual)pan(dx,dy);else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
  held.set(e.pointerId,[x,y])}
- node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size)tap(e)}
+ node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size){
+ if(node!==box)return tap(e)
+ let t=performance.now()
+ if(t-downAt>450){lastTap=null;flip();return}
+ if(lastTap&&t-lastTap.t<330&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<35){
+ zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));lastTap=null
+ }else lastTap={t,x:e.clientX,y:e.clientY}
+}}
  node.onlostpointercapture=node.onpointercancel=e=>held.delete(e.pointerId)
- return {reset(){px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
+ return {zoom,pan,reset(){lastTap=null;px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
 }
 let cabNav,dragPan=false
 function cabDrag(){dragPan=!dragPan;$('#panCab').classList.toggle('on',dragPan);$('#panCab').textContent=dragPan?'Sposta ✓':'Sposta'}
@@ -4601,8 +4621,8 @@ function bindCab(v){
  e=>{if(!opened)return doors();if(angle<.82||loading)return;let i=pickCab(e);if(i!=null)inspect(i)},()=>dragPan,
  e=>{if(opened&&vit)v.querySelector('canvas').style.cursor=pickCab(e)!=null?'pointer':'grab'})
 }
-const cardNav=navigation(box,()=>cam,()=>num('zoom'),z=>$('#zoom').value=Math.round(z*100),render,(dx,dy)=>{
- if(mode===1){target.a=clamp(target.a+dx*3,-1.5,1.5);target.b=clamp(target.b-dy*3,-1.5,1.5)}
+const cardNav=navigation(box,()=>cam,()=>num('zoom'),z=>$('#zoom').value=Math.round(z*100),render,(dx,dy,e)=>{
+ if(mode===1||e.altKey){target.a=clamp(target.a+dx*3,-1.5,1.5);target.b=clamp(target.b-dy*3,-1.5,1.5)}
  else{target.x=clamp(target.x+dy*3,-1,1);target.y=clamp(target.y+dx*3,-1.25,1.25)}render()
 },()=>{},()=>mode===2)
 
@@ -4624,5 +4644,129 @@ inspect=async i=>{if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:
 const closeDetail=dlg.onclose
 dlg.onclose=()=>{closeDetail();if(!section&&!cabFail){pg=Math.floor(Math.max(0,ids.indexOf(current))/sizeCab());gallery()}}
 compact.onchange=()=>{if(!section&&!dlg.open){pg=0;gallery()}}
+// The page stays usable even where the browser has no Fullscreen API.
+let nativeView=false
+function focusView(on=!dlg.classList.contains('solo')){
+ dlg.classList.toggle('solo',on)
+ const b=$('#focusCard')
+ b.textContent=on?'☰ Comandi':'⛶ Solo carta'
+ b.setAttribute('aria-pressed',String(on))
+ dlg.scrollTop=0
+ if(on&&!document.fullscreenElement&&document.fullscreenEnabled){
+  nativeView=true
+  document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>nativeView=false)
+ }else if(!on&&nativeView){
+  nativeView=false
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ }
+ if(on)cardNav.reset()
+ resize()
+}
+document.addEventListener('fullscreenchange',()=>{if(nativeView&&!document.fullscreenElement)focusView(false)})
+new ResizeObserver(()=>{if(dlg.open)resize()}).observe(box)
+dlg.addEventListener('close',()=>focusView(false))
+dlg.addEventListener('cancel',e=>{if(dlg.classList.contains('solo')){e.preventDefault();focusView(false)}})
+const atlas=document.createElement('dialog')
+atlas.id='atlas'
+atlas.innerHTML='<button class="x" onclick="atlas.close()">Chiudi ×</button><div id="mapView"><img alt="Dema, mappa originale DMAORG" draggable="false"></div><div class="mapBar"><button onclick="mapNav.zoom(mapScale/1.4)">−</button><button onclick="mapNav.zoom(1)">Dema · DMAORG</button><button onclick="mapNav.zoom(mapScale*1.4)">+</button></div>'
+document.body.append(atlas)
+let mapScale=1
+const mapNav=navigation($('#mapView'),()=>null,()=>mapScale,z=>mapScale=clamp(z,1,6),()=>{},()=>{},()=>mapNav.zoom(mapScale===1?2:1),()=>true)
+function showChart(){
+ $('#mapView img').src=DEMA
+ atlas.showModal();mapNav.reset();mapNav.zoom(1)
+}
+function backAction(){
+ if(atlas.open)atlas.close()
+ else if(dlg.classList.contains('solo'))focusView(false)
+ else if(dlg.open)dlg.close()
+ else if(section)page(0)
+ else if(opened)doors()
+ else return false
+ return true
+}
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return
+ let key=e.key.toLowerCase(),nav=atlas.open?mapNav:dlg.open?cardNav:cabNav
+ if(!atlas.open&&!dlg.open&&(section||!vit||cabFail))return
+ let z=atlas.open?mapScale:dlg.open?num('zoom'):cabZoom/100
+ if(['+','=','-'].includes(key))nav.zoom(z*(key==='-'?1/1.2:1.2))
+ else if(key==='0')atlas.open?mapNav.zoom(1):dlg.open?reset():centerCab()
+ else if(key.startsWith('arrow')&&(e.shiftKey||atlas.open))nav.pan(({arrowleft:55,arrowright:-55})[key]||0,({arrowup:55,arrowdown:-55})[key]||0)
+ else if(atlas.open)return
+ else if(key==='arrowleft'||key==='arrowright'){
+  let d=key==='arrowright'?1:-1;dlg.open?step(d):shelf(d)
+ }else if(dlg.open&&key==='g')flip()
+ else if(dlg.open&&key==='f'&&!e.repeat)focusView()
+ else if(dlg.open&&['i','l','s'].includes(key))tool(['i','l','s'].indexOf(key))
+ else return
+ e.preventDefault()
+}
+const spreads={1:['Focus'],3:['Situazione','Ostacolo','Risorsa'],5:['Radici','Presente','Tensione','Alleato','Prossimo passo']}
+function deal(n){draw=shuf(all).slice(0,n);shown=[];reading()}
+function reading(){
+ ids=draw.filter(i=>shown.includes(i))
+ main.innerHTML='<h2>Il tavolo di lettura</h2><p>Pensa a una situazione e scopri le carte. Le domande sono spunti di riflessione.</p><div class="line">'+[1,3,5].map(n=>'<button class="'+(draw.length===n?'on':'')+'" onclick="deal('+n+')">'+n+(n===1?' carta':' carte')+'</button>').join('')+'</div><div class="draw">'+draw.map((i,j)=>{
+ let open=shown.includes(i)
+ return '<article><small>'+spreads[draw.length][j]+'</small><button onclick="reveal('+i+')"><img alt="'+(open?D[i][0]:'Scopri '+spreads[draw.length][j])+'" src="'+A[open?i:22][0]+'"></button>'+(open?'<em>'+D[i][2]+'</em><p>'+D[i][4]+'</p>':'')+'</article>'
+ }).join('')+'</div><div class="line"><button onclick="deal(draw.length)">Rimescola</button>'+(ids.length<draw.length?'<button onclick="shown=draw.slice();reading()">Scopri tutte</button>':'<button onclick="inspect(draw[0])">Esamina la stesa</button>')+'</div>'
+}
+function reveal(i){if(shown.includes(i))inspect(i);else{shown.push(i);reading()}}
+const titles=['Memoria','Abbinamenti','Indovina']
+let variant=0,count=6,deck=[],exposed=[],quiz=[],round=0,answer=-1,score=0,waitPair=0
+function game(v=variant,n=count){
+ clearTimeout(waitPair)
+ variant=v;count=n;pairs=shuf(all).slice(0,n);deck=shuf(pairs.concat(pairs))
+ matched=[];exposed=[];tries=round=score=0;left=right=answer=-1
+ quiz=pairs.map(i=>shuf([i,...shuf(all.filter(x=>x!==i)).slice(0,3)]))
+ ids=shuf(pairs);games()
+}
+function games(msg=''){
+ if(!pairs.length)return game()
+ let done=variant===2?round===count:matched.length===count
+ let key='trench13-'+variant+'-'+count,best=0,points=variant===2?score:tries
+ try{
+  best=Number(localStorage.getItem(key))||0
+  if(done&&(!best||(variant===2?points>best:points<best)))localStorage.setItem(key,best=points)
+ }catch{}
+ let html='<div class="games"><div class="line">'+titles.map((t,v)=>'<button class="'+(variant===v?'on':'')+'" onclick="game('+v+')">'+t+'</button>').join('')+'</div>'
+ html+='<p>'+['Trova le coppie di carte uguali.','Collega ogni arcano al suo nome in Trench.','Quale arcano corrisponde alla carta?'][variant]+'</p>'
+ html+='<div class="line"><select aria-label="Lunghezza partita" onchange="game(variant,+this.value)">'+[4,6,9].map(n=>'<option '+(count===n?'selected':'')+' value="'+n+'">'+n+(variant===2?' domande':' coppie')+'</option>').join('')+'</select><button onclick="game()">Ricomincia</button></div>'
+ html+='<p class="tag" aria-live="polite">'+(variant===2?'Punti '+score:(matched.length+' / '+count+' · Mosse '+tries))+(best?' · Record '+best:'')+'</p>'
+ if(done){
+  html+='<h2>'+(variant===2?score+' su '+count:'Tutte le coppie trovate')+'</h2><button onclick="game()">Gioca ancora</button><p>Esamina gli arcani della partita</p><div class="line">'+pairs.map(i=>'<button class="prize" onclick="inspect('+i+')"><img src="'+A[i][0]+'" alt="'+D[i][0]+'"></button>').join('')+'</div>'
+ }else if(!variant){
+  html+='<div class="memory" style="--cols:'+(count===9?6:4)+'">'+deck.map((i,j)=>{
+   let found=matched.includes(i),open=found||exposed.includes(j)
+   return '<button class="'+(found?'found':'')+'" '+(open?'disabled':'')+' onclick="turnTile('+j+')"><img alt="'+(open?D[i][0]:'Carta '+(j+1))+'" src="'+A[open?i:22][0]+'"></button>'
+  }).join('')+'</div>'
+ }else if(variant===1){
+  html+='<div class="pairs">'+pairs.map((a,j)=>[a,ids[j]].map((i,k)=>'<button '+(matched.includes(i)?'disabled':'')+' class="'+((k?right:left)===i?'on':'')+'" onclick="pick('+i+','+k+')">'+D[i][1-k]+'</button>').join('')).join('')+'</div>'
+ }else{
+  let i=pairs[round]
+  html+='<div class="quiz"><img alt="Arcano '+(round+1)+'" src="'+A[i][0]+'"><div>'+quiz[round].map(j=>'<button '+(answer<0?'':'disabled')+' class="'+(answer<0?'':i===j?'correct':answer===j?'wrong':'')+'" onclick="guess('+j+')">'+D[j][1]+'</button>').join('')+'</div></div>'
+  if(answer>=0)html+='<p>'+(answer===i?'Esatto! ':'Era '+D[i][1]+'. ')+D[i][3]+'</p><button onclick="round++;answer=-1;games()">'+(round+1===count?'Risultati':'Prossima carta')+'</button>'
+ }
+ main.innerHTML=html+'<p role="status">'+msg+'</p></div>'
+}
+function guess(j){if(answer>=0)return;answer=j;if(j===pairs[round])score++;games()}
+function turnTile(j){
+ if(exposed.length===2||exposed.includes(j)||matched.includes(deck[j]))return
+ exposed.push(j);games()
+ if(exposed.length!==2)return
+ tries++
+ const ok=deck[exposed[0]]===deck[j]
+ waitPair=setTimeout(()=>{
+  if(ok)matched.push(deck[j])
+  exposed=[];if(section===2)games(ok?'Coppia trovata':'Riprova')
+ },ok?400:950)
+}
+function pick(i,k){
+ if(k)right=i;else left=i
+ if(left<0||right<0)return games()
+ tries++;let ok=left===right
+ if(ok)matched.push(left)
+ left=right=-1;games(ok?'Coppia trovata':'Riprova')
+}
 page(0)
 </script><footer><small>Three.js r169 · Poly Haven CC0 · Wood Table 001 · Studio Small 08 · Walnut · Leather · ambientCG CC0</small></footer></html>

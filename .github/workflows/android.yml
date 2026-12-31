@@ -1,0 +1,41 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'lab/**', 'cards/**', '*.json', 'teca.html', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Assemble offline APK
+        env:
+          SIGNING_KEY: ${{ secrets.TRENCH_KEYSTORE_BASE64 }}
+          TRENCH_PASSWORD: ${{ secrets.TRENCH_PASSWORD }}
+        run: |
+          if [[ -n "$SIGNING_KEY" ]]; then
+            export TRENCH_KEYSTORE="$RUNNER_TEMP/trench.p12"
+            printf '%s' "$SIGNING_KEY" | base64 --decode > "$TRENCH_KEYSTORE"
+          fi
+          bash android/build.sh
+          git diff --exit-code --stat index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trench-XIII-Android
+          path: dist/Trench-XIII.apk
+          if-no-files-found: error

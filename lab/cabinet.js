@@ -1,5 +1,5 @@
 let roomAssets
-function loadRoom(){return roomAssets??=Promise.all(MAPS.map(async (url,i)=>{let t=await tex(url);if(i===2||i===5)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(i>=2&&i<=4)t.repeat.set(2.4,1.4);return t}))}
+function loadRoom(){return roomAssets??=Promise.all([...MAPS,DEMA].map(async (url,i)=>{let t=await tex(url);if(i===2||i===5||i===8)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(i>=2&&i<=4)t.repeat.set(2.4,1.4);return t}))}
 let hdri=29,lampX=-52,cabZoom=100,patinaAmt=44,glassOn=true,controlPanel=false
 function mountControls(){
 let panel=document.createElement('details');panel.id='optics';panel.open=controlPanel
@@ -27,7 +27,7 @@ ids=all.filter(i=>!group||D[i][6]===group-1)
 const n=sizeCab(),pages=Math.ceil(ids.length/n)
 pg=Math.min(pg,pages-1);visibleIDs=ids.slice(pg*n,pg*n+n)
 if(!$('#museum')){
-main.innerHTML='<div id="museum"><div id="tools"><select aria-label="Collezione" onchange="group=+this.value;pg=0;gallery()">'+['Tutti · 22','Oro · 12','Rubino · 10'].map((l,i)=>'<option value="'+i+'" '+(i===group?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="open" onclick="doors()">Apri la teca</button><button onclick="centerCab()" aria-label="Vista frontale">Centra</button><button id="panCab" class="'+(dragPan?'on':'')+'" onclick="cabDrag()">Sposta</button></div><div id="vault"><div id="load">PREPARO LA TECA</div></div><div class="rail"><button aria-label="Ripiano precedente" onclick="shelf(-1)">←</button><span class="tag" id="count"></span><button aria-label="Ripiano successivo" onclick="shelf(1)">→</button></div><p id="help"></p><div class="hiddenlinks"></div></div>'
+main.innerHTML='<div id="museum"><div id="tools"><select aria-label="Collezione" onchange="group=+this.value;pg=0;gallery()">'+['Tutti · 22','Oro · 12','Rubino · 10'].map((l,i)=>'<option value="'+i+'" '+(i===group?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="open" onclick="doors()">Apri la teca</button><button onclick="centerCab()" aria-label="Vista frontale">Centra</button><button id="panCab" class="'+(dragPan?'on':'')+'" onclick="cabDrag()">Sposta</button></div><div id="vault"><div id="load">PREPARO LA TECA</div></div><div class="rail"><button aria-label="Ripiano precedente" onclick="shelf(-1)">←</button><span class="tag" id="count"></span><button aria-label="Ripiano successivo" onclick="shelf(1)">→</button><button onclick="showChart()">Mappa</button></div><p id="help"></p><div class="hiddenlinks"></div></div>'
 mountControls();observer?.disconnect();observer=new ResizeObserver(fitCab);observer.observe($('#vault'))
 }
 $('#count').textContent='Ripiano '+(pg+1)+' / '+pages
@@ -385,19 +385,11 @@ B(shelf,s*start,2.8,-5.45,.46,15,3.21);B(trim,s*start,2.8,-3.82,.044,15,.038)
 B(shelf,s*14,2.8,-5.45,.44,15,3.21)
 }
 // Framed archival map of Dema.
-const chart=painted(1024,768,(c,w,h)=>{
-c.fillStyle='#b29562';c.fillRect(0,0,w,h)
-for(let i=0;i<35000;i++){c.fillStyle=i%2?'#10090027':'#ffffdd23';c.fillRect(rnd()*w,rnd()*h,2,2)}
-c.strokeStyle='#483526';c.strokeRect(25,25,w-50,h-50);c.strokeRect(32,32,w-64,h-64)
-c.translate(512,382)
-for(let i=0;i<80;i++){c.beginPath();for(let x=-480;x<481;x+=6){let y=i*8.6-340+26*Math.sin(x*.024+i*.17)+13*Math.cos(x*.054)+rnd()*4;c.lineTo(x,y)}c.strokeStyle='#766143';c.stroke()}
-for(let r=290;r>45;r-=25){c.beginPath();c.arc(0,0,r,0,6.284);c.strokeStyle='#422921';c.lineWidth=r%2?2:5;c.stroke()}
-for(let i=0;i<9;i++){c.rotate(6.283/9);c.fillStyle='#691c16';c.fillRect(-13,188,26,26);c.fillRect(-1,30,2,253)}
-c.fillStyle='#311c10';c.font='29px serif';c.textAlign='center';c.fillText('D E M A',-365,-270)})
-P(standard(0xe0c7a6,0,.88,{map:chart,bumpMap:noise,bumpScale:.002}),0,3.04,-7.42,10.3,7.5)
+const chart=assetsX[8]
+P(standard(0xffe6bc,0,.91,{map:chart,bumpMap:noise,bumpScale:.002}),0,4.92,-7.42,10.3,9.22)
 for(let s of [-1,1]){
- B(shelf,s*5.25,3.04,-7.32,.29,8,.28);B(gold,s*5.14,3.04,-7.16,.058,7.6,.05)
- B(shelf,0,3.04+3.89*s,-7.32,10.7,.29,.28);B(gold,0,3.04+3.76*s,-7.16,10.27,.058,.05)
+ B(shelf,s*5.25,4.92,-7.32,.29,9.68,.28);B(gold,s*5.14,4.92,-7.16,.058,9.3,.05)
+ B(shelf,0,4.92+4.74*s,-7.32,10.7,.29,.28);B(gold,0,4.92+4.6*s,-7.16,10.27,.058,.05)
 }
 // Brass library lamp with pleated amber shade, ceramic vase and pressed specimens.
 const L=-half-3.27,lz=-1.24
@@ -535,17 +527,18 @@ return ray.intersectObjects(vit.slots.filter(f=>f.parent.visible),false)[0]?.obj
 }
 function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  const held=new Map();let moved=false,manual=false,px=0,py=0
+ let lastTap=null,downAt=0
  node.style.touchAction='none'
- function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit)}
+ function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit);if(node.id==='mapView')node.firstElementChild.style.transform='translate('+px*50+'%,'+(-py*50)+'%) scale('+value()+')'}
  function zoom(z,x=0,y=0){let a=value();set(z);let k=value()/a;px=x+(px-x)*k;py=y+(py-y)*k;sync();draw()}
  function pan(dx,dy){px+=2*dx/node.clientWidth;py-=2*dy/node.clientHeight;sync();draw()}
  function local(x,y){let r=node.getBoundingClientRect();return [2*(x-r.left)/r.width-1,1-2*(y-r.top)/r.height]}
- node.onwheel=e=>{if(e.target.closest('#bar'))return;e.preventDefault();let d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node.clientHeight:1)
+ node.onwheel=e=>{if(e.target.closest('button,#bar'))return;e.preventDefault();let d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node.clientHeight:1)
  if(e.shiftKey&&value()>1){pan(-e.deltaX||-d,0);return}
  zoom(value()*Math.exp(-d*(e.ctrlKey?.009:.0016)),...local(e.clientX,e.clientY))}
  node.oncontextmenu=e=>e.preventDefault()
- node.onpointerdown=e=>{if(e.target.closest('#bar'))return;node.setPointerCapture(e.pointerId)
- if(!held.size){moved=false;manual=e.button!==0||e.shiftKey||forced()}else moved=true
+ node.onpointerdown=e=>{if(e.target.closest('button,#bar'))return;node.setPointerCapture(e.pointerId)
+ if(!held.size){downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()}else {moved=true;manual=true}
  held.set(e.pointerId,[e.clientX,e.clientY])}
  node.onpointermove=e=>{let old=held.get(e.pointerId);if(!old){hover?.(e);return}
  let x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
@@ -553,9 +546,16 @@ function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  if(held.size===2){let b=[...held].find(([id])=>id!==e.pointerId)[1],prev=Math.hypot(old[0]-b[0],old[1]-b[1]);zoom(value()*Math.hypot(x-b[0],y-b[1])/Math.max(1,prev),...local((old[0]+b[0])/2,(old[1]+b[1])/2));pan(dx/2,dy/2)}
  else if(manual)pan(dx,dy);else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
  held.set(e.pointerId,[x,y])}
- node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size)tap(e)}
+ node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size){
+ if(node!==box)return tap(e)
+ let t=performance.now()
+ if(t-downAt>450){lastTap=null;flip();return}
+ if(lastTap&&t-lastTap.t<330&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<35){
+ zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));lastTap=null
+ }else lastTap={t,x:e.clientX,y:e.clientY}
+}}
  node.onlostpointercapture=node.onpointercancel=e=>held.delete(e.pointerId)
- return {reset(){px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
+ return {zoom,pan,reset(){lastTap=null;px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
 }
 let cabNav,dragPan=false
 function cabDrag(){dragPan=!dragPan;$('#panCab').classList.toggle('on',dragPan);$('#panCab').textContent=dragPan?'Sposta ✓':'Sposta'}
@@ -566,8 +566,8 @@ function bindCab(v){
  e=>{if(!opened)return doors();if(angle<.82||loading)return;let i=pickCab(e);if(i!=null)inspect(i)},()=>dragPan,
  e=>{if(opened&&vit)v.querySelector('canvas').style.cursor=pickCab(e)!=null?'pointer':'grab'})
 }
-const cardNav=navigation(box,()=>cam,()=>num('zoom'),z=>$('#zoom').value=Math.round(z*100),render,(dx,dy)=>{
- if(mode===1){target.a=clamp(target.a+dx*3,-1.5,1.5);target.b=clamp(target.b-dy*3,-1.5,1.5)}
+const cardNav=navigation(box,()=>cam,()=>num('zoom'),z=>$('#zoom').value=Math.round(z*100),render,(dx,dy,e)=>{
+ if(mode===1||e.altKey){target.a=clamp(target.a+dx*3,-1.5,1.5);target.b=clamp(target.b-dy*3,-1.5,1.5)}
  else{target.x=clamp(target.x+dy*3,-1,1);target.y=clamp(target.y+dx*3,-1.25,1.25)}render()
 },()=>{},()=>mode===2)
 
@@ -589,4 +589,3 @@ inspect=async i=>{if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:
 const closeDetail=dlg.onclose
 dlg.onclose=()=>{closeDetail();if(!section&&!cabFail){pg=Math.floor(Math.max(0,ids.indexOf(current))/sizeCab());gallery()}}
 compact.onchange=()=>{if(!section&&!dlg.open){pg=0;gallery()}}
-page(0)

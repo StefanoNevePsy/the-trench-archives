@@ -54,7 +54,7 @@ let w=box.clientWidth,h=box.clientHeight;if(!w||!h)return
 let q=+$('#quality').value;level=q||(matchMedia('(pointer:coarse)').matches?2:3)
 let cap=[0,510000,1050000,1950000,3500000][level]
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1.25,Math.sqrt(cap/(w*h)),[0,1,1.5,2,2.5][level]));renderer.setSize(w,h,false)
-cam.aspect=w/h;cam.position.z=Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
+cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
 for(let face of [front,back])for(let t of [face.material.map,face.material.bumpMap])if(t){let a=Math.min(renderer.capabilities.getMaxAnisotropy(),[0,1,2,4,8][level]);if(t.anisotropy!==a){t.anisotropy=a;t.needsUpdate=true}}
 render()}
 function update(){
@@ -90,15 +90,5 @@ if(stamp!==serial){pair.forEach(clear);return}
 clear(front.material);clear(back.material);front.material=pair[0];back.material=pair[1];resize();update();renderer.domElement.style.visibility='visible'
 }catch(e){console.error(e);if(renderer)renderer.domElement.hidden=true;flat=new Image;flat.src=A[i][1];box.prepend(flat);status()}}
 dlg.onclose=()=>{serial++;pointers.clear();if(front){for(let f of [front,back]){clear(f.material);f.material=new T.MeshBasicMaterial()}}}
-const distance=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
-let pinch
-box.onpointerdown=e=>{if(e.target.closest('#bar'))return;box.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2)pinch=[distance(),num('zoom')]}
-box.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;let w=box.clientWidth,h=box.clientHeight
-if(pointers.size===2)$('#zoom').value=100*pinch[1]*distance()/Math.max(1,pinch[0])
-else if(mode){target.a=clamp(target.a+dx*3/w,-1.5,1.5);target.b=clamp(target.b-dy*3/h,-1.5,1.5)}
-else{target.x=clamp(target.x+dy*3/h,-1,1);target.y=clamp(target.y+dx*3/w,-1.25,1.25)}render()}
-box.onpointercancel=box.onpointerup=e=>pointers.delete(e.pointerId)
-box.onwheel=e=>{e.preventDefault();$('#zoom').value=100*num('zoom')-e.deltaY*.09;render()}
 $('aside').querySelectorAll('input,select').forEach(e=>e.oninput=()=>{if(e.id==='quality')resize();if(e.id==='accent')opaque=false;update()})
-window.onkeydown=e=>{if(!dlg.open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 matchMedia('(max-width:720px)').onchange=()=>{if(section===0)gallery()};page(0)

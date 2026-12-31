@@ -21,3 +21,33 @@ main:has(.pairs),main:has(.draw){padding-top:36px}
 @media(max-width:720px){#vault{height:min(145vw,calc(100svh - 278px));min-height:320px}#optics label{margin:4px 0}#optics div{padding-top:6px;gap:4px 12px}}
 
 #vault{touch-action:none}#tools{flex-wrap:wrap}#bar button{padding:9px 11px}#optics div{gap:7px 12px}@media(max-width:720px){#tools{gap:4px}#museum #tools button,#museum #tools select{font-size:13px;padding:8px 7px}#museum #open{min-width:0}#bar button{padding:8px 7px;font-size:13px}}
+#focusCard{position:absolute;z-index:11;left:12px;top:10px;background:#1a1412df;font-size:14px;min-height:40px}
+#note{top:62px;left:14px;pointer-events:none}
+dialog.solo[open]{display:block;overflow:hidden}
+.solo aside,.solo #bar,.solo #note,.solo>.x{display:none}
+.solo #studio{height:100dvh;width:100vw}
+.solo #focusCard{opacity:.55;padding:7px;top:max(env(safe-area-inset-top),6px);left:6px}
+.solo #focusCard:hover,.solo #focusCard:focus-visible{opacity:1}
+#atlas[open]{display:block;overflow:hidden;background:#130f0d}
+#mapView{width:100%;height:100dvh;overflow:hidden;cursor:grab}
+#mapView img{width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.mapBar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#141112ee;border-radius:20px}
+.games{padding:18px 0}.games p{margin:13px auto}
+.memory{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(5px,1vw,12px);max-width:min(95vw,calc(var(--cols)*min(12vh,115px)));margin:auto}
+.memory button,.prize{padding:0;overflow:hidden;border-radius:6px;line-height:0;box-shadow:0 6px 16px #0006}
+.memory img,.prize img{width:100%;aspect-ratio:7/12;display:block}
+.memory .found{opacity:.56;border-color:#ffe0a2}.prize{width:min(17vw,92px)}
+.quiz{display:flex;gap:20px;align-items:center;justify-content:center}
+.quiz img{width:min(40vw,25vh,220px);border-radius:8px;box-shadow:0 9px 30px #0009}
+.quiz div{display:grid;gap:9px}.quiz button{min-height:44px}
+.quiz .correct{background:#30462d;color:#fff4ab}.quiz .wrong{background:#6e2020}
+.draw{flex-wrap:wrap}.games .pairs{gap:7px;margin:12px auto}.games .pairs button{min-height:44px;padding:8px}
+@media(max-width:720px){.games button,.games select{font-size:14px}.games .line{gap:5px}.games{padding:12px 6px}.memory{max-width:96vw}.quiz{gap:10px}#bar button{min-height:40px;padding:7px 8px}#museum .rail button{padding:9px 12px}.draw article{min-width:28%}}
+@media(max-height:500px) and (orientation:landscape){dialog[open]:not(.solo):not(#atlas){display:grid;grid-template-columns:1fr 40vw}#studio,aside{height:100dvh}aside{padding:55px 12px 15px}#bar button{font-size:12px;padding:7px}#note{display:none}}
+@media(prefers-reduced-motion:no-preference){.memory button:disabled:not(.found) img,.draw button img:not([alt^="Scopri"]){animation:unseal .28s ease-out}@keyframes unseal{from{transform:perspective(500px) rotateY(80deg);filter:brightness(.5)}}}
+body:has(dialog.solo[open]) > :is(header,main,footer){visibility:hidden}
+#focusCard,#focusCard[aria-pressed=true]{color:#ffebbe}
+#focusCard:hover{color:#ffebbe}
+.solo #focusCard{opacity:.83}
+#mapView img{position:static;border-radius:0;box-shadow:none}
+#studio,#vault,#mapView{user-select:none;-webkit-touch-callout:none}
