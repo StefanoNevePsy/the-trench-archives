@@ -6,14 +6,17 @@ bt="$sdk/build-tools/35.0.0"
 jar="$sdk/platforms/android-35/android.jar"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-out="$PWD/dist/Trench-XIII.apk"
+out="$PWD/dist/Trench-Archives.apk"
 mkdir -p dist "$work"/{classes,dex,assets/lab}
 (cd lab && node make.cjs --web)
 cp index.html "$work/assets/"
 cp -R cards "$work/assets/"
 cp -R lab/{maps,packed,studio.hdr,dema.png,diff.jpg,nor_gl.jpg,rough.jpg} "$work/assets/lab/"
-"$bt/aapt" package -f -M android/AndroidManifest.xml -S android/res -I "$jar" -A "$work/assets" -F "$work/raw.apk"
-javac --release 8 -classpath "$jar" -d "$work/classes" android/Archive.java
+code=${BUILD_CODE:-1300}
+[[ "$code" =~ ^[0-9]+$ ]]
+sed -E "s/versionCode=.[0-9]+./versionCode=\"$code\"/;s/versionName=.[0-9.]+./versionName=\"13.$code\"/" android/AndroidManifest.xml > "$work/AndroidManifest.xml"
+"$bt/aapt" package -f -M "$work/AndroidManifest.xml" -S android/res -I "$jar" -A "$work/assets" -F "$work/raw.apk"
+javac --release 8 -classpath "$jar" -d "$work/classes" android/*.java
 "$bt/d8" --min-api 26 --lib "$jar" --output "$work/dex" "$work"/classes/io/github/stefanonevepsy/trench/*.class
 (cd "$work/dex" && zip -q "$work/raw.apk" classes.dex)
 "$bt/zipalign" -f 4 "$work/raw.apk" "$work/aligned.apk"

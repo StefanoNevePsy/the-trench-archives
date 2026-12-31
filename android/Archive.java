@@ -8,8 +8,10 @@ import java.io.*;
 
 public class Archive extends Activity {
     private WebView web;
+    private Updates updates;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        updates=new Updates(this);
         web = new WebView(this);
         web.setBackgroundColor(0xff171112);
         WebSettings settings = web.getSettings();
@@ -18,7 +20,14 @@ public class Archive extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) { return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) {
+                if(r.isForMainFrame() && r.hasGesture() && "trench://updates".equals(r.getUrl().toString()))updates.check(true);
+                return true;
+            }
+            @Override public void onPageFinished(WebView w,String url){
+                w.evaluateJavascript("if(!document.getElementById('apkUpdate'))document.querySelector('footer').insertAdjacentHTML('beforebegin','<p><a id=apkUpdate style=color:#ebca8b href=trench://updates>Verifica aggiornamenti</a></p>')",null);
+                updates.check(false);
+            }
             @Override public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r) {
                 if ("https".equals(r.getUrl().getScheme()) && "appassets.androidplatform.net".equals(r.getUrl().getHost())) {
                     String path = r.getUrl().getPath();
@@ -52,5 +61,5 @@ public class Archive extends Activity {
         });
     }
     @Override protected void onPause(){web.onPause();super.onPause();}
-    @Override protected void onResume(){super.onResume();web.onResume();}
+    @Override protected void onResume(){super.onResume();web.onResume();updates.resume();}
 }

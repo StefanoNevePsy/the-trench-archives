@@ -29,8 +29,12 @@ Dalla cartella `lab`:
 
 ## Android
 
-[Android APK](https://github.com/StefanoNevePsy/the-trench-archives/actions/workflows/android.yml) viene eseguita a ogni modifica pertinente su main o manualmente con Run workflow. Scarica Trench-XIII-Android negli artefatti della singola esecuzione ed estrai l’APK. Richiede Android 8 o successivo e WebView aggiornato. L’app usa le risorse incluse senza permesso Internet.
+[Scarica l’APK](https://github.com/StefanoNevePsy/the-trench-archives/releases/latest/download/Trench-Archives.apk) · [Release](https://github.com/StefanoNevePsy/the-trench-archives/releases)
 
-Per compilare in locale usa Node.js, JDK 17 o 21, Android SDK 35 e Build Tools 35.0.0. Imposta ANDROID_HOME ed esegui `bash android/build.sh`. L’APK viene generato in dist.
+Android 8 o successivo, con WebView aggiornato. Se usi la 13.0 con firma temporanea devi prima disinstallarla. Questo cancella impostazioni e record della vecchia installazione. Le build successive hanno firma stabile.
 
-Di default ogni build usa una firma di prova temporanea. Prima di installarne un’altra occorre disinstallare la precedente, perdendo le impostazioni e i record locali. Per gli aggiornamenti senza disinstallazione configura i secret TRENCH_KEYSTORE_BASE64 (PKCS12 con una chiave) e TRENCH_PASSWORD (password comune al file e alla chiave) prima della prima installazione. In locale usa TRENCH_KEYSTORE con il percorso al file e TRENCH_PASSWORD. Non inserire chiavi nel repository.
+L’app funziona offline. All’avvio controlla su GitHub se esiste una nuova build, al massimo una volta al giorno dopo un controllo riuscito. In fondo alla pagina puoi scegliere **Verifica aggiornamenti**. Solo dopo aver scelto Aggiorna viene scaricato l’APK. Se richiesto da Android, autorizza Trench Archives come origine di installazione. Prima della conferma di sistema, l’app verifica SHA-256, identificativo, versione e firma.
+
+La [Action Android APK](https://github.com/StefanoNevePsy/the-trench-archives/actions/workflows/android.yml) pubblica su Release dopo le build riuscite di main, anche manuali. Il codice versione è 1300 più il numero di esecuzione. Il file update.json indica versione e checksum. Conservare il workflow e i secret TRENCH_KEYSTORE_BASE64 e TRENCH_PASSWORD per mantenere la continuità degli aggiornamenti.
+
+In locale usa Node.js, JDK 17 o 21, Android SDK 35 e Build Tools 35.0.0. Imposta ANDROID_HOME ed esegui `bash android/build.sh`. L’APK in dist usa una firma di prova se non imposti TRENCH_KEYSTORE e TRENCH_PASSWORD. Non inserire chiavi nel repository.
