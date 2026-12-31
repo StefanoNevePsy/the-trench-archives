@@ -14,7 +14,7 @@ cp -R cards "$work/assets/"
 cp -R lab/{maps,packed,studio.hdr,dema.png,diff.jpg,nor_gl.jpg,rough.jpg} "$work/assets/lab/"
 code=${BUILD_CODE:-1300}
 [[ "$code" =~ ^[0-9]+$ ]]
-sed -E "s/versionCode=.[0-9]+./versionCode=\"$code\"/;s/versionName=.[0-9.]+./versionName=\"13.$code\"/" android/AndroidManifest.xml > "$work/AndroidManifest.xml"
+sed -E "s/versionCode=.[0-9]+./versionCode=\"$code\"/;s/versionName=.[0-9.]+./versionName=\"14.$code\"/" android/AndroidManifest.xml > "$work/AndroidManifest.xml"
 "$bt/aapt" package -f -M "$work/AndroidManifest.xml" -S android/res -I "$jar" -A "$work/assets" -F "$work/raw.apk"
 javac --release 8 -classpath "$jar" -d "$work/classes" android/*.java
 "$bt/d8" --min-api 26 --lib "$jar" --output "$work/dex" "$work"/classes/io/github/stefanonevepsy/trench/*.class

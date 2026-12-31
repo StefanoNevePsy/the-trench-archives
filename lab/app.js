@@ -54,7 +54,7 @@ let w=box.clientWidth,h=box.clientHeight;if(!w||!h)return
 let q=+$('#quality').value;level=q||(matchMedia('(pointer:coarse)').matches?2:3)
 let cap=[0,510000,1050000,1950000,3500000][level]
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1.25,Math.sqrt(cap/(w*h)),[0,1,1.5,2,2.5][level]));renderer.setSize(w,h,false)
-cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
+cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(h<560?12.8:11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
 for(let face of [front,back])for(let t of [face.material.map,face.material.bumpMap])if(t){let a=Math.min(renderer.capabilities.getMaxAnisotropy(),[0,1,2,4,8][level]);if(t.anisotropy!==a){t.anisotropy=a;t.needsUpdate=true}}
 render()}
 function update(){
@@ -79,7 +79,7 @@ function compare(){opaque=!opaque;show=false;update()}
 function step(d){inspect(ids[(ids.indexOf(current)+d+ids.length)%ids.length])}
 async function inspect(i){
 let stamp=++serial;current=i;let [name,arc,key,text,ask,no,r]=D[i]
-$('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;$('#meaning').innerHTML='<em>'+key+'</em><p>'+text+'</p><em>'+ask+'</em>'
+$('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;describe(i)
 if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;note('Preparazione materiali…')
 try{
 if(flat){flat.src=A[i][1];status();return}

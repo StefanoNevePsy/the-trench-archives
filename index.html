@@ -61,7 +61,7 @@ body:has(dialog.solo[open]) > :is(header,main,footer){visibility:hidden}
 @media(max-width:540px){#studio #note{font-size:9px;max-width:calc(100vw - 245px);white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-align:center;top:17px}}
 @media(max-width:335px){#studio #note{display:none}}
 </style>
-<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button></nav></header><main></main>
+<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button><button onclick="page(3)">Atlante</button></nav></header><main></main>
 <style>
 dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);background:#151314;text-align:left}#studio{position:relative;overflow:hidden;height:100dvh;touch-action:none;cursor:grab;background:radial-gradient(#47352b,#100c0b)}#studio:active{cursor:grabbing}#studio canvas{position:static;transform:none;width:100%;height:100%;box-shadow:none;border-radius:0}#studio img{width:84%;height:90%;margin:4% 8%;object-fit:contain}aside{width:auto;padding:40px 30px;height:100dvh;overflow:auto;border-left:1px solid #795737;box-shadow:-15px 0 42px #0006}#bar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;background:#141112de;padding:5px;border:1px solid #957a51;border-radius:25px}#bar button{font-size:15px;border:none;border-radius:20px;background:none;padding:9px 16px}#bar button.on,#bar button:hover{background:#efd5a1;color:#201511}#note{position:absolute;top:17px;left:18px;font:11px system-ui;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 6px black;color:#ffe7c0}#note:empty{display:none}aside h2{margin-top:13px;font-size:33px}aside label,aside p{font-size:16px}aside input{width:49%}aside select{padding:7px;font-size:15px}aside label{align-items:center}details{margin-top:20px}summary{cursor:pointer;color:#deb877}#options{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#options button{padding:8px;font-size:15px}.x{background:#1b1414b0;padding:7px 12px}.shelf{max-width:722px;margin:auto}#case{max-width:790px}#case:has(#doors:not(.open)){height:min(63vh,630px);min-height:320px}#case:has(#doors:not(.open)) .shelf{display:none}#doors img{max-height:85%;max-width:95%;width:auto;object-fit:contain}#doors div{min-height:0;display:flex;justify-content:center}#case:has(.open){overflow:clip}#doors.open{visibility:hidden;transition:visibility 0s 1s}#doors.open div{transform:rotateY(-86deg)}#doors.open div+div{transform:rotateY(86deg)}
 @media(max-width:760px){dialog[open]{display:block}#studio{height:61svh}aside{height:auto;padding:19px;border:none}aside h2{font-size:26px;margin:6px 0 12px}#bar{bottom:6px}#bar button{padding:8px 13px}#note{font-size:9px;left:9px;top:12px}#options button{font-size:14px}#case:has(#doors:not(.open)){height:52svh}#doors img{width:92%}}
@@ -69,7 +69,8 @@ dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);backgroun
 <dialog aria-label="Esamina carta"><button id="focusCard" onclick="focusView()" aria-pressed="false">⛶ Solo carta</button><button class="x" onclick="dlg.close()">Chiudi ×</button>
 <div id="studio"><div id="note"></div><div id="bar"><button id="tilt" class="on" onclick="tool(0)">Inclina</button><button id="lamp" onclick="tool(1)">Luce</button><button id="moveCard" onclick="tool(2)">Sposta</button><button onclick="flip()">Gira</button><button onclick="reset()">Centra</button></div></div>
 <aside><small id="meta"></small><h2 id="name"></h2>
-<div id="options"><button onclick="step(-1)">←</button><button onclick="step(1)">→</button><button id="compare" onclick="compare()">Solo inchiostro</button><button id="showMask" onclick="mask()">Maschera</button></div>
+<div id="options"><button onclick="step(-1)" aria-label="Carta precedente">←</button><button id="tab-meaning" onclick="panel('meaning')">Scheda</button><button id="tab-finish" onclick="panel('finish')">Materiali</button><button onclick="step(1)" aria-label="Carta successiva">→</button></div>
+<section id="meaning"></section><section id="finish" hidden><div class="line"><button id="compare" onclick="compare()">Solo inchiostro</button><button id="showMask" onclick="mask()">Maschera</button></div>
 <label>Qualità <select id="quality"><option value="0">Automatica</option><option value="1">Risparmio</option><option value="2">Bilanciata</option><option value="3">Alta</option><option value="4">Ultra</option></select></label>
 <label>Illuminazione <select id="preset"><option>Studio</option><option>Archivio</option><option>Trench</option><option>Dema</option></select></label>
 <label>Accenti metallici<input id="accent" type="range" min="0" max="100" value="65"></label>
@@ -81,8 +82,96 @@ dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);backgroun
 <label>Rilievo<input id="height" type="range" min="0" max="100" value="42"></label>
 <label>Micrograffi<input id="wear" type="range" min="0" max="100" value="32"></label>
 <button onclick="defaults()">Ripristina materiali</button></details>
-<hr><div id="meaning"></div><p style="font-size:13px">Tieni premuto e rilascia per girare. Doppio tocco per ingrandire o tornare al centro. F per lo schermo intero, G per girare, frecce per cambiare carta e 0 per centrare. Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></aside></dialog>
-<script>/*The MIT License
+<hr><p style="font-size:13px">Tieni premuto e rilascia per girare. Doppio tocco per ingrandire o tornare al centro. F per lo schermo intero, G per girare, frecce per cambiare carta e 0 per centrare. Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></section></aside></dialog>
+<style>[hidden]{display:none!important}
+:root{--honey:#edc885;--ink:#1b1211;--rule:#d8aa603d;--vellum:#f6e8cd}
+button,select,summary{touch-action:manipulation}
+:focus-visible{outline:2px solid #ffd482;outline-offset:3px}
+header h1:before{content:'✧';font-size:.77em;color:var(--honey);margin-right:12px}
+header nav{border:1px solid var(--rule);background:#100c0ca6;border-radius:28px;padding:4px;gap:2px}
+header nav button{border:0;border-radius:23px;background:none;padding:10px 19px}
+header nav button.on,.primary,.mast button[aria-pressed=true],#options button[aria-pressed=true]{background:linear-gradient(120deg,#f6dfac,#dca85a);color:var(--ink)}
+.folio{max-width:1100px;margin:auto;padding:0 18px 34px}
+main:has(.folio){padding-top:0}
+.mast{padding:30px 0 20px}
+.mast h2{font-size:clamp(34px,4vw,50px);margin:7px auto 16px;font-weight:400;letter-spacing:-.03em}
+.mast small,.example small,.entry small,.position small,.draw small{font:600 10px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--honey)}
+.mast button,.table button:not(.draw button),.games .line button{border-radius:24px;min-height:42px}
+.lookup{display:flex;gap:9px;justify-content:center;max-width:600px;margin:auto}
+.lookup input,.lookup select{background:#140f10;border:1px solid #99744780;padding:11px 14px;border-radius:10px;color:var(--vellum);font:16px Georgia,serif;width:auto}
+.lookup input{min-width:0;flex:1}
+.lookup input::placeholder{color:#cdb79b}
+#results{font-size:14px;color:#cab59d;margin:15px auto 22px}
+#leaves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:13px}
+.entry{display:flex;align-items:center;text-align:left;gap:19px;padding:14px;border:1px solid var(--rule);border-radius:9px;background:linear-gradient(115deg,#53351f80,#211b1a);box-shadow:0 6px 20px #0002}
+.entry.ruby{background:linear-gradient(115deg,#51202290,#211919)}
+.entry img{width:26%;max-width:88px;border-radius:6px;box-shadow:0 6px 14px #0009;transform:rotate(-3deg);transition:transform .28s}
+.entry strong,.entry em{display:block;color:var(--vellum)}
+.entry strong{font:normal 23px/1.1 Georgia,serif;margin:9px 0 5px}
+.entry em{font-size:15px;color:#cbb59d}
+.entry.ruby small{color:#ffa798}
+.entry:hover{border-color:var(--honey);background-color:#362519}
+.entry:hover img{transform:rotate(0) scale(1.04)}
+#guide{display:grid;grid-template-columns:1fr 1fr;gap:5%;text-align:left;padding-top:10px}
+#guide details{margin:0;border-top:1px solid var(--rule);padding:16px 0}
+#guide summary{font-size:21px;color:var(--vellum);list-style:none;display:flex;align-items:center;gap:12px}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary span{font-size:14px;color:var(--honey)}
+#guide summary:after{content:'+';margin-left:auto;color:var(--honey)}
+#guide details[open] summary:after{content:'−'}
+#guide p,#meaning p,.table>p{font-size:17px;line-height:1.55;color:#e5d6c3;margin:10px 0 16px;max-width:none}
+#guide b{color:#f3cd8c}
+.example{background:#241b19;border:1px solid var(--rule);border-radius:9px;padding:24px;align-self:start}
+.example h3{margin:10px 0 16px;font:normal 25px Georgia}
+.sample{display:flex;gap:5%;margin-bottom:20px}
+.sample button{width:30%;font:italic 15px Georgia;color:var(--honey);padding:0;background:none;border:0}
+.sample img{width:100%;display:block;margin-bottom:8px;box-shadow:0 7px 12px #0006;border-radius:5px}
+aside{padding:62px 26px 35px;background:linear-gradient(158deg,#2c201d,#171313 70%)}
+aside #name{line-height:1.1;margin:7px 0 20px}
+#options{display:grid;grid-template-columns:42px 1fr 1fr 42px;gap:5px}
+#options button{min-height:41px;padding:5px;font-size:15px}
+#meaning .cue{color:#d8b287;font-style:italic}
+.cue span{color:var(--honey);font-size:21px}
+#meaning h3{margin:20px 0 4px;color:#e9bf7b;font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase}
+#meaning blockquote,.position{margin:20px 0;border-left:2px solid #d59d55;padding:13px 15px;background:#d59d5510;color:#ffdfa8;font:italic 19px/1.4 Georgia}
+#meaning .position p{margin:4px 0}
+#finish .line{justify-content:flex-start}
+.table .draw{gap:16px 3%;margin:24px auto}
+.table .draw article{width:min(17%,195px)}
+.table .draw article:only-child{width:min(56%,230px)}
+.table .draw button{border-radius:7px;box-shadow:0 7px 17px #0007;overflow:hidden}
+.table .draw em{font-size:18px}
+.table .draw p{margin:5px 0;color:#d6b68e}
+.table .guideLink{border:0;background:none;color:var(--honey);margin:12px 0}
+@media(max-width:800px){
+ #guide{grid-template-columns:1fr;gap:18px}.example{padding:16px}
+ .mast{padding:20px 0 16px}.folio{padding:0 12px 22px}
+ .entry{padding:12px 16px}.entry img{max-width:66px}
+ header nav button{font-size:15px;padding:11px clamp(8px,3vw,16px)}
+ .mast button,.table .line button{padding:9px 13px}
+ .table .draw article{width:30%}.table .draw em{font-size:15px}
+ .table .draw small{letter-spacing:0;font-size:10px}
+ .table .draw article:has(+article:nth-child(5)),.table .draw article:nth-child(5){width:39%}
+}
+@media(max-width:760px) and (orientation:portrait){
+ aside{padding:18px 19px 52px}
+ #studio{height:55svh}
+ aside #name{font-size:26px;margin:6px 0 13px}
+ #options{position:sticky;top:0;z-index:2;background:#231a18;padding:6px 0}
+ dialog[open]>.x{position:fixed}
+}
+@media(max-width:360px){header nav button{font-size:14px;padding:10px 8px}#options button{font-size:13px}.lookup input{font-size:15px}.sample button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.entry{animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(4px)}}}
+button{-webkit-tap-highlight-color:transparent}
+#studio img{width:94%;height:calc(100% - 112px);margin:53px 3% 59px}
+.solo #studio img{height:100%;margin:0;width:100%}
+@media(max-width:760px) and (orientation:portrait){
+ dialog[open]>.x{position:absolute}
+ #options{position:static}
+}
+.returnCard{border-radius:24px;padding:10px 16px;font-size:15px;margin-top:8px;color:var(--honey)}
+.returnCard:hover{color:var(--ink)}
+</style><script>/*The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -3953,10 +4042,11 @@ void main() {
 const D=[["The Runaway","Il Matto","Partire","Il sentiero scompare nella nebbia. La prima scelta è lasciare il bordo della rupe.","Quale piccolo passo puoi fare senza conoscere l’intero percorso?","0",0],["The Torchbearer","Il Mago","Iniziativa","La torcia trasforma un’intenzione in un segnale che anche gli altri possono vedere.","Quale risorsa hai già a portata di mano?","I",0],["The Silent One","La Papessa","Ascolto","Le falene si orientano nella penombra. Il silenzio lascia emergere ciò che il rumore copre.","Che cosa noti se rimandi la risposta?","II",0],["The Mother of Trench","L’Imperatrice","Cura","Dalle mani della figura scorrono due fiumi. Anche una valle inospitale può diventare fertile.","Che cosa cresce grazie alla tua attenzione?","III",0],["Nico","L’Imperatore","Autorità","Il trono protegge chi lo occupa e al tempo stesso ne limita i movimenti.","Dove ti serve un confine più chiaro?","IV",1],["The Bishops","Il Papa","Tradizione","Le vesti uguali rendono visibile il peso delle regole condivise dentro Dema.","Quale regola sceglieresti ancora oggi?","V",1],["The Banditos","Gli Amanti","Alleanza","Due persone guardano lo stesso orizzonte. Il nastro giallo rende riconoscibile la loro scelta.","Con chi vuoi condividere la prossima decisione?","VI",0],["The Jumpsuit","Il Carro","Direzione","La tuta prende il vento sopra la strada. La protezione acquista senso quando permette di muoversi.","In quale direzione vuoi investire le tue energie?","VII",0],["Strength in Yellow","La Forza","Gentilezza","La mano si posa sulla criniera. La forza del leone resta intatta nell’abbraccio.","Dove potresti allentare la presa?","VIII",0],["Clancy","L’Eremita","Identità","Tra la maschera e le mura rimane uno spazio in cui scegliere la propria voce.","Quale pensiero riconosci come davvero tuo?","IX",1],["The Cycle","La Ruota della Fortuna","Ricorrenza","Il serpente racchiude Dema nel suo giro. Riconoscere il ritorno può cambiare il passaggio successivo.","Qual è il primo segnale di una sequenza che conosci?","X",1],["The Trial","La Giustizia","Responsabilità","Una piuma e una pietra chiedono un criterio di misura prima che si possa emettere un giudizio.","Quale elemento hai pesato troppo poco?","XI",1],["The Seized","L’Appeso","Sospensione","Visto a testa in giù, il paesaggio cambia. I fili rendono visibili le forze che trattengono la figura.","Che cosa puoi ancora scegliere mentre aspetti?","XII",1],["The Vessel","La Morte","Trasformazione","I fiori spuntano da ciò che è finito. La farfalla attraversa il confine tra due forme.","A cosa puoi lasciare spazio chiudendo una fase?","XIII",0],["The Strait","La Temperanza","Equilibrio","Il flusso tra le coppe richiede continui aggiustamenti, come una traversata nello stretto.","Quali due esigenze puoi dosare diversamente?","XIV",0],["Blurryface","Il Diavolo","Vincolo","La paura prende un volto e sembra parlare con una voce propria.","Quale timore sta decidendo al posto tuo?","XV",1],["Dema","La Torre","Rottura","Una faglia gialla attraversa le mura concentriche. Dove cede la pietra appare un varco.","Quale possibilità è diventata visibile dopo un cambiamento?","XVI",1],["The Torch","La Stella","Fiducia","Una luce vicina e una lontana offrono due punti per orientarsi nel buio.","Che cosa ti aiuta a ritrovare la direzione?","XVII",0],["The Vulture","La Luna","Ambiguità","Alla luce della luna l’avvoltoio può sembrare un guardiano oppure una minaccia.","Che cosa hai osservato e che cosa hai dedotto?","XVIII",1],["The Outside","Il Sole","Chiarezza","Oltre il recinto il sole restituisce profondità al paesaggio e rende visibili altri sentieri.","Che cosa appare più semplice alla luce del giorno?","XIX",0],["Paladin Strait","Il Giudizio","Richiamo","Il suono attraversa lo stretto. Chi è sulla barca deve decidere come rispondere.","A quale invito vuoi dare una risposta?","XX",0],["The Breach","Il Mondo","Compimento","Il varco forma un cerchio attorno all’orizzonte. La fine del viaggio cambia il senso della partenza.","Che cosa vuoi portare con te nel ciclo successivo?","XXI",1]],A=[["cards/00-thumb.webp","cards/00-face.webp","lab/packed/0.webp"],["cards/01-thumb.webp","cards/01-face.webp","lab/packed/1.webp"],["cards/02-thumb.webp","cards/02-face.webp","lab/packed/2.webp"],["cards/03-thumb.webp","cards/03-face.webp","lab/packed/3.webp"],["cards/04-thumb.webp","cards/04-face.webp","lab/packed/4.webp"],["cards/05-thumb.webp","cards/05-face.webp","lab/packed/5.webp"],["cards/06-thumb.webp","cards/06-face.webp","lab/packed/6.webp"],["cards/07-thumb.webp","cards/07-face.webp","lab/packed/7.webp"],["cards/08-thumb.webp","cards/08-face.webp","lab/packed/8.webp"],["cards/09-thumb.webp","cards/09-face.webp","lab/packed/9.webp"],["cards/10-thumb.webp","cards/10-face.webp","lab/packed/10.webp"],["cards/11-thumb.webp","cards/11-face.webp","lab/packed/11.webp"],["cards/12-thumb.webp","cards/12-face.webp","lab/packed/12.webp"],["cards/13-thumb.webp","cards/13-face.webp","lab/packed/13.webp"],["cards/14-thumb.webp","cards/14-face.webp","lab/packed/14.webp"],["cards/15-thumb.webp","cards/15-face.webp","lab/packed/15.webp"],["cards/16-thumb.webp","cards/16-face.webp","lab/packed/16.webp"],["cards/17-thumb.webp","cards/17-face.webp","lab/packed/17.webp"],["cards/18-thumb.webp","cards/18-face.webp","lab/packed/18.webp"],["cards/19-thumb.webp","cards/19-face.webp","lab/packed/19.webp"],["cards/20-thumb.webp","cards/20-face.webp","lab/packed/20.webp"],["cards/21-thumb.webp","cards/21-face.webp","lab/packed/21.webp"],["cards/22-thumb.webp","cards/22-face.webp","lab/packed/22.webp"],["cards/23-thumb.webp","cards/23-face.webp","lab/packed/23.webp"]],$=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),all=D.map((_,i)=>i),shuf=a=>{a=[...a];for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 let opened=false,section=0,group=0,pg=0,ids=all,current=0,draw=[],shown=[],pairs=[],left=-1,right=-1,matched=[],tries=0
 function page(s){
- section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s))
+ window.scrollTo(0,0);section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s))
  if(!s)gallery()
  else if(s===1){if(!draw.length)deal(3);else reading()}
- else games()
+ else if(s===2){if(pairs.length)ids=gameOrder;games()}
+ else atlasPage()
 }
 function oldGallery(){
 ids=all.filter(i=>!group||D[i][6]===group-1)
@@ -4019,7 +4109,7 @@ let w=box.clientWidth,h=box.clientHeight;if(!w||!h)return
 let q=+$('#quality').value;level=q||(matchMedia('(pointer:coarse)').matches?2:3)
 let cap=[0,510000,1050000,1950000,3500000][level]
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1.25,Math.sqrt(cap/(w*h)),[0,1,1.5,2,2.5][level]));renderer.setSize(w,h,false)
-cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
+cam.aspect=w/h;cam.position.z=dlg.classList.contains('solo')?Math.max(9.95,5.84/cam.aspect):Math.max(h<560?12.8:11.9,6.65/cam.aspect);cam.updateProjectionMatrix()
 for(let face of [front,back])for(let t of [face.material.map,face.material.bumpMap])if(t){let a=Math.min(renderer.capabilities.getMaxAnisotropy(),[0,1,2,4,8][level]);if(t.anisotropy!==a){t.anisotropy=a;t.needsUpdate=true}}
 render()}
 function update(){
@@ -4044,7 +4134,7 @@ function compare(){opaque=!opaque;show=false;update()}
 function step(d){inspect(ids[(ids.indexOf(current)+d+ids.length)%ids.length])}
 async function inspect(i){
 let stamp=++serial;current=i;let [name,arc,key,text,ask,no,r]=D[i]
-$('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;$('#meaning').innerHTML='<em>'+key+'</em><p>'+text+'</p><em>'+ask+'</em>'
+$('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;describe(i)
 if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;note('Preparazione materiali…')
 try{
 if(flat){flat.src=A[i][1];status();return}
@@ -4647,6 +4737,116 @@ inspect=async i=>{if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:
 const closeDetail=dlg.onclose
 dlg.onclose=()=>{closeDetail();if(!section&&!cabFail){pg=Math.floor(Math.max(0,ids.indexOf(current))/sizeCab());gallery()}}
 compact.onchange=()=>{if(!section&&!dlg.open){pg=0;gallery()}}
+const entries=[
+["Una figura sul ciglio della rupe guarda oltre la nebbia. La sciarpa gialla vola all’indietro, verso le torri che si lascia alle spalle.","Il Matto porta la curiosità di chi parte prima di avere una mappa completa. La distanza da Dema si misura già nella prima scelta autonoma.","La fretta di andartene può farti trascurare ciò che ti serve per il viaggio.","Prova per dieci minuti qualcosa che continui a rimandare."],
+["La fiamma illumina il cappuccio dal basso. Le strisce gialle sul petto rendono riconoscibile chi porta la torcia.","Il Mago mette insieme capacità e strumenti. Qui il primo atto di iniziativa è rendersi visibili a chi cerca una strada.","Se devi tenere accesa ogni torcia, rischi di assumerti anche il compito degli altri.","Mostra a qualcuno una prima versione della tua idea e chiedi un contributo preciso."],
+["Un dito sfiora le labbra sotto il velo. Falene dorate si raccolgono intorno al volto e sul petto.","La Papessa invita ad ascoltare quello che emerge nelle pause. Una sensazione ancora senza nome può meritare attenzione prima di diventare una risposta.","Aspettare il momento perfetto può trasformare la discrezione in distanza.","Durante la prossima conversazione lascia passare un respiro prima di rispondere."],
+["Due corsi d’acqua scendono dalle mani aperte e attraversano la valle. La figura sembra emergere dalle montagne stesse.","L’Imperatrice parla delle condizioni che permettono a qualcosa di crescere. Nella valle il nutrimento arriva in più direzioni, anche lontano dalla sua origine.","Un eccesso di cura può togliere spazio all’iniziativa altrui o esaurire chi la offre.","Chiedi quale aiuto sarebbe utile prima di offrirlo."],
+["Nico siede immobile, con le mani sui braccioli. Le colonne dietro al cappuccio rosso ripetono la rigidità del trono.","L’Imperatore dà una forma alle decisioni. Il trono di Nico fa chiedere chi stabilisca il confine e chi possa ridiscuterlo.","Una regola nata per proteggere può restare in vigore anche quando ha perso il suo scopo.","Scegli un limite, spiegane il motivo e stabilisci quando rivederlo."],
+["Le vesti scarlatte formano un corteo sotto una successione di archi. Il volto di ogni figura resta nascosto.","Il Papa custodisce ciò che un gruppo tramanda. A Dema la stessa tradizione che dà appartenenza può rendere difficile esprimere dissenso.","Potresti seguire un rito per timore di essere escluso.","Completa la frase «Da noi si è sempre fatto così» e chiediti che cosa conserveresti oggi."],
+["Due figure di spalle portano la stessa croce gialla. Davanti a loro il sole appare fra le montagne e il vento solleva un lembo del mantello.","Gli Amanti parlano della scelta di camminare insieme. Il segno condiviso rende visibile un patto che ciascuno può rinnovare.","Guardare nella stessa direzione non garantisce di desiderare la stessa meta.","Chiedi a chi ti accompagna come immagina il prossimo tratto e confrontate le risposte."],
+["Una tuta vuota si solleva nel vento sopra una strada tortuosa. Il tessuto conserva la forma di un corpo in movimento.","Il Carro chiede di dare direzione alla spinta. La tuta protegge chi la indossa, ma resta da scegliere verso quale curva muoversi.","Prepararti a ogni imprevisto può occupare tutto il tempo della partenza.","Fissa una meta intermedia raggiungibile entro questa settimana."],
+["Una donna circonda il leone con le braccia. Fra i capelli e la criniera compaiono gli stessi fiori gialli.","La Forza si esprime nella capacità di stare vicini a un’energia intensa senza soffocarla. Il contatto richiede misura da entrambe le parti.","Confondere gentilezza e disponibilità illimitata può costarti troppo.","Formula un rifiuto che sia insieme chiaro e rispettoso."],
+["Clancy volge lo sguardo oltre la spalla. La fenditura della maschera lascia visibili gli occhi sotto un grande disco rosso.","L’Eremita si allontana per distinguere una voce dalle altre. La maschera suggerisce che si può custodire una parte di sé anche in piena vista.","Il riparo che favorisce l’ascolto può diventare isolamento.","Scrivi una frase che diresti se nessuno dovesse approvarla."],
+["Un serpente rosso chiude la città dentro un anello. La strada che porta alle mura incontra il cerchio in primo piano.","La Ruota richiama ciò che ritorna. Vedere l’intero giro di Dema consente di riconoscere il punto in cui una risposta diversa è ancora possibile.","Chiamare destino una sequenza familiare può nascondere le piccole variazioni già in corso.","Ricostruisci l’ultimo episodio e segna il primo momento in cui avresti potuto fare altro."],
+["Una bilancia si staglia davanti a un’eclissi rossa. Una piuma e una pietra occupano i piatti opposti.","La Giustizia interroga il criterio usato per pesare cose diverse. Un dettaglio leggero può avere conseguenze decisive.","Lo stesso metro può produrre risultati ingiusti quando le condizioni di partenza cambiano.","Prima di decidere, formula l’argomento migliore della parte che ascolti meno."],
+["Una figura pende a testa in giù sopra una valle. Fili rossi ne attraversano il corpo e salgono oltre il bordo della scena.","L’Appeso mostra quanto cambia il paesaggio se si capovolge il punto di osservazione. I fili invitano a distinguere una pausa scelta da una imposta.","Potresti aspettare che si sciolgano tutti i nodi prima di provare un piccolo movimento.","Separa su due righe ciò che dipende da te e ciò che richiede una risposta altrui."],
+["Un cranio affiora dall’acqua, coronato di fiori gialli. Una farfalla si alza sopra i petali e il riflesso si increspa.","La Morte rappresenta la conclusione di una forma e il passaggio a un’altra. Qui i fiori nascono proprio dove qualcosa ha smesso di vivere.","La voglia di ricominciare può lasciare troppo poco tempo per salutare ciò che finisce.","Nomina una cosa che vuoi concludere e una che desideri conservare."],
+["Una figura alata versa un filo d’acqua tra due coppe dorate. La corrente continua anche se i recipienti sono ad altezze diverse.","La Temperanza cerca una proporzione che possa essere corretta in movimento. A volte basta cambiare il ritmo del passaggio.","Cercare sempre una via di mezzo può far trascurare un bisogno che richiede più spazio.","Sposta una piccola parte del tempo da un impegno all’altro e osserva l’effetto."],
+["Due occhi rossi attraversano un volto segnato da colature scure. Una corona di dischi rossi lo circonda.","Il Diavolo porta in primo piano un vincolo. Dare un volto alla paura permette di riconoscere le frasi con cui cerca di orientare una scelta.","Una voce familiare può sembrare autorevole solo perché la senti spesso.","Scrivi il timore come un’ipotesi e cerca un fatto che potrebbe smentirla."],
+["Una fenditura luminosa taglia le mura concentriche di Dema. Il giallo attraversa la città fino al primo piano.","La Torre segna il momento in cui una struttura mostra il suo punto fragile. La crepa rende visibile sia la perdita di una protezione sia una possibile uscita.","Lo stupore per la rottura può farti dimenticare cosa è rimasto stabile.","Individua un appoggio ancora disponibile prima di decidere che cosa ricostruire."],
+["La fiamma di una torcia e una stella a otto punte si allineano sopra l’acqua. Il loro riflesso disegna una via.","La Stella offre orientamento dopo una frattura. La luce lontana indica una direzione, quella vicina basta per il prossimo passo.","Una speranza lontana può far passare inosservato un aiuto già a portata di mano.","Scegli un gesto quotidiano che tenga visibile ciò a cui aspiri."],
+["Il profilo dell’avvoltoio copre parte della luna rossa. Un ramo spoglio segue la curva del becco.","La Luna lascia aperte più interpretazioni della stessa presenza. L’avvoltoio può apparire minaccioso o vigile a seconda di ciò che porti nella scena.","Se un dettaglio ti inquieta, potresti leggere ogni altro segno come una conferma.","Descrivi la scena come la registrerebbe una videocamera, poi aggiungi la tua interpretazione."],
+["Il sole occupa quasi tutto il cielo. Sotto i raggi dorati, figure in corsa attraversano un terreno aperto.","Il Sole restituisce visibilità e piacere al movimento. Fuori dalle mura diventa più facile vedere chi corre accanto a te.","L’entusiasmo può far sembrare semplice anche ciò che ha ancora bisogno di attenzione.","Condividi un piccolo risultato con una persona che ha contribuito a renderlo possibile."],
+["Una tromba scende dalle nuvole sopra una barca minuscola. Le pareti di roccia stringono il passaggio fra le onde.","Il Giudizio è un richiamo a prendere posizione. Nel rumore dello stretto occorre capire quale invito merita davvero una risposta.","L’urgenza di chi chiama potrebbe diventare la tua senza che tu lo abbia deciso.","Scegli una richiesta rimasta in sospeso e rispondi, anche solo per chiedere tempo."],
+["Frammenti di mura e nastri rossi incorniciano un orizzonte luminoso. Attraverso il cerchio si vede ancora la strada.","Il Mondo riunisce i passaggi del viaggio. La breccia consente di vedere il percorso nella sua interezza e scegliere che cosa portare oltre.","Continuare a perfezionare l’ultimo dettaglio può rimandare il momento della conclusione.","Scrivi in una riga che cosa hai imparato e con quale gesto vuoi chiudere il ciclo."]
+]
+;const roles={
+ Focus:'Quale dettaglio merita attenzione oggi?',
+ Situazione:'Dove riconosci questa dinamica nella situazione di partenza?',
+ Ostacolo:'In che modo questa qualità, portata all’eccesso, potrebbe farti inciampare?',
+ Risorsa:'Quale capacità della carta puoi mettere in pratica con quello che hai già?',
+ Radici:'Quale esperienza passata dà ancora forma alla situazione?',
+ Presente:'Quale parte dell’immagine descrive meglio ciò che sta accadendo ora?',
+ Tensione:'Quali due esigenze stanno tirando in direzioni diverse?',
+ Alleato:'Chi o che cosa può sostenerti in questo passaggio?',
+ 'Prossimo passo':'Come puoi tradurre questa immagine in un piccolo esperimento?'
+}
+let query='',tint=0,chapter=0
+function panel(active){
+ for(let name of ['meaning','finish']){
+  $('#'+name).hidden=name!==active
+  $('#tab-'+name).setAttribute('aria-pressed',String(name===active))
+ }
+}
+function describe(i){
+ const [scene,meaning,shadow,action]=entries[i]
+ const role=section===1?spreads[draw.length][draw.indexOf(i)]:null
+ $('#meaning').innerHTML=`
+ <div class="cue"><span>${D[i][2]}</span> · ${D[i][6]?'Rubino':'Oro'}</div>
+ <p class="scene">${scene}</p>
+ ${role?'<div class="position"><small>'+role+'</small><p>'+roles[role]+'</p></div>':''}
+ <h3>In lettura</h3><p>${meaning}</p>
+ <h3>In ombra</h3><p>${shadow}</p>
+ <blockquote>${D[i][4]}</blockquote>
+ <h3>Un gesto concreto</h3><p>${action}</p>
+ <button class="returnCard" onclick="dlg.close()">← ${['Torna alla teca','Torna alla stesa','Torna ai giochi',chapter?'Torna alla guida':'Torna all’Atlante'][section]}</button>`
+ if(!dlg.open)panel('meaning')
+ for(const b of document.querySelectorAll('#options button[aria-label]'))b.disabled=ids.length<2
+}
+const guides=[
+ ['Da dove iniziare',`<p>Formula una domanda che lasci spazio a più risposte. «Che cosa mi aiuterebbe a scegliere?» è un buon punto di partenza. Tieni a mente un episodio preciso.</p><p>Scopri una carta. Prima di aprire la scheda, osserva dove cade lo sguardo. Scegli un dettaglio e prova a descriverlo senza interpretarlo. Poi chiediti che cosa ti ricorda della situazione.</p><p>Le letture di questo mazzo sono spunti simbolici originali. Se un’associazione ti sembra forzata, lasciala andare.</p>`],
+ ['Una, tre o cinque carte?',`<p><b>Una carta · Focus</b><br>Per mettere a fuoco un solo tema. Scegli una parola che vuoi portare con te durante la giornata.</p><p><b>Tre carte · Situazione, ostacolo, risorsa</b><br>Leggi da sinistra a destra. La prima carta dà il contesto, la seconda mostra un attrito, la terza suggerisce una risposta possibile.</p><p><b>Cinque carte · Radici, presente, tensione, alleato, prossimo passo</b><br>Confronta le prime due per vedere che cosa è cambiato. Leggi la terza insieme alla quarta per capire quale sostegno potrebbe essere utile. Trasforma la quinta in un gesto concreto.</p>`],
+ ['Colori, ombra e rovesci',`<p>In questo mazzo l’oro richiama Trench e i Banditos. Il rubino accompagna Clancy, Dema e i Vescovi. Segui i colori come indizi narrativi, senza attribuire loro un valore positivo o negativo.</p><p>Ogni scheda propone una lettura <b>in ombra</b>. Usala per cercare un eccesso, un blocco o una qualità che fatica a emergere. Ad esempio, la cura può diventare invadenza.</p><p>L’app estrae le carte diritte. Se usi un mazzo fisico e una carta compare capovolta, puoi esplorare il lato in ombra. Il comando Gira mostra semplicemente il dorso.</p>`],
+ ['Come collegare le carte',`<p>Cerca un elemento che cambia da un’immagine alla successiva. Dove si sposta la luce? Chi è solo e chi è accompagnato? Che cosa si apre o si chiude?</p><p>Prova a unire le carte in una frase. «Mi trovo qui… Mi trattiene… Posso contare su…». Rileggila pensando a una seconda spiegazione plausibile.</p><p>Chiudi la lettura scegliendo un gesto piccolo e un momento in cui verificare che effetto ha avuto.</p>`]
+]
+function atlasPage(){
+ main.innerHTML=`<section class="folio">
+ <div class="mast"><small>Archivio · XXII arcani maggiori</small><h2>Atlante</h2>
+ <div class="line"><button onclick="switchChapter(0)" id="idx">Le carte</button><button onclick="switchChapter(1)" id="guideBtn">Guida alla lettura</button></div></div>
+ <section id="catalog"><div class="lookup"><input type="search" aria-label="Cerca negli arcani" placeholder="Nome, simbolo o tema…" oninput="query=this.value;listCards()">
+ <select aria-label="Colore" onchange="tint=+this.value;listCards()"><option value="0">Tutti</option><option value="1">Oro</option><option value="2">Rubino</option></select></div>
+ <p id="results" role="status"></p><div id="leaves"></div></section>
+ <section id="guide"><div>${guides.map(([title,text],i)=>'<details '+(!i?'open':'')+'><summary><span>0'+(i+1)+'</span>'+title+'</summary>'+text+'</details>').join('')}</div>
+ <article class="example"><small>Una stesa commentata</small><h3>Come riprendo un progetto che ho lasciato a metà?</h3>
+ <div class="sample">${[10,4,1].map((i,j)=>'<button onclick="inspect('+i+')"><img src="'+A[i][0]+'" alt="'+D[i][0]+'">'+spreads[3][j]+'</button>').join('')}</div>
+ <p><b>The Cycle</b> · Ogni volta che arrivo alla prima revisione ricomincio da capo. Il cerchio del serpente mi ricorda quel giro.</p>
+ <p><b>Nico</b> · Sul trono vedo il mio modo di giudicare il lavoro. Pretendo che sia perfetto prima di mostrarlo.</p>
+ <p><b>The Torchbearer</b> · Posso accendere un segnale per qualcuno. Oggi mando una sola pagina a una persona fidata e le chiedo dove perde il filo.</p>
+ <button class="primary" onclick="page(1)">${draw.length?'Riprendi la stesa':'Vai alla lettura'} →</button></article></section></section>`
+ $('.lookup input').value=query;$('.lookup select').value=tint
+ switchChapter(chapter)
+}
+function switchChapter(n){
+ chapter=n
+ $('#catalog').hidden=!!n;$('#guide').hidden=!n
+ $('#idx').setAttribute('aria-pressed',String(!n));$('#guideBtn').setAttribute('aria-pressed',String(!!n))
+ if(n)ids=[10,4,1];else listCards()
+}
+function listCards(){
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ')
+ const words=norm(query).trim().split(/\s+/)
+ ids=all.filter(i=>{
+  if(tint&&D[i][6]!==tint-1)return false
+  if(query.trim()&&D.some(row=>row[5]===query.trim().toUpperCase()))return D[i][5]===query.trim().toUpperCase()
+  let text=norm([...D[i].slice(0,6),...entries[i]].join(' '))
+  return words.every(w=>text.includes(w))
+ })
+ $('#results').textContent=ids.length?ids.length+' di 22 · Seleziona un arcano per leggerne la scheda':'Nessuna carta trovata'
+ $('#leaves').innerHTML=ids.map(i=>`<button class="entry ${D[i][6]?'ruby':''}" onclick="inspect(${i})"><img src="${A[i][0]}" alt="" loading="lazy"><span><small>${D[i][5]} · ${D[i][2]}</small><strong>${D[i][1]}</strong><em>${D[i][0]}</em></span></button>`).join('')||'<button onclick="query=\'\';tint=0;atlasPage()">Azzera filtri</button>'
+}
+function reading(){
+ ids=draw.filter(i=>shown.includes(i))
+ main.innerHTML=`<section class="folio table"><div class="mast"><small>Stesa · ${ids.length} / ${draw.length}</small><h2>Il tavolo di lettura</h2>
+ <div class="line">${[1,3,5].map(n=>'<button aria-pressed="'+(n===draw.length)+'" onclick="if(draw.length!=='+n+')deal('+n+')">'+n+(n===1?' carta':' carte')+'</button>').join('')}</div></div>
+ <p>${ids.length?'Tocca una carta scoperta per leggere la sua scheda.':'Pensa a una situazione e scegli la prima carta da scoprire.'}</p>
+ <div class="draw">${draw.map((i,j)=>{
+ let open=shown.includes(i),role=spreads[draw.length][j]
+ return '<article><small>'+role+'</small><button onclick="reveal('+i+')"><img alt="'+(open?D[i][0]:'Scopri '+role)+'" src="'+A[open?i:22][0]+'"></button>'+(open?'<em>'+D[i][1]+'</em><p>'+D[i][2]+'</p>':'')+'</article>'
+ }).join('')}</div>
+ <div class="line"><button onclick="deal(draw.length)">Rimescola</button>${ids.length<draw.length?'<button class="primary" onclick="shown=draw.slice();reading()">Scopri tutte</button>':'<button class="primary" onclick="inspect(draw[0])">Esamina la stesa</button>'}</div>
+ <button class="guideLink" onclick="chapter=1;page(3)">Come leggere questa stesa →</button></section>`
+}
 // The page stays usable even where the browser has no Fullscreen API.
 let nativeView=false
 function focusView(on=!dlg.classList.contains('solo')){
@@ -4683,6 +4883,7 @@ function backAction(){
  if(atlas.open)atlas.close()
  else if(dlg.classList.contains('solo'))focusView(false)
  else if(dlg.open)dlg.close()
+ else if(section===3&&chapter&&draw.length)page(1)
  else if(section)page(0)
  else if(opened)doors()
  else return false
@@ -4707,22 +4908,15 @@ window.onkeydown=e=>{
 }
 const spreads={1:['Focus'],3:['Situazione','Ostacolo','Risorsa'],5:['Radici','Presente','Tensione','Alleato','Prossimo passo']}
 function deal(n){draw=shuf(all).slice(0,n);shown=[];reading()}
-function reading(){
- ids=draw.filter(i=>shown.includes(i))
- main.innerHTML='<h2>Il tavolo di lettura</h2><p>Pensa a una situazione e scopri le carte. Le domande sono spunti di riflessione.</p><div class="line">'+[1,3,5].map(n=>'<button class="'+(draw.length===n?'on':'')+'" onclick="deal('+n+')">'+n+(n===1?' carta':' carte')+'</button>').join('')+'</div><div class="draw">'+draw.map((i,j)=>{
- let open=shown.includes(i)
- return '<article><small>'+spreads[draw.length][j]+'</small><button onclick="reveal('+i+')"><img alt="'+(open?D[i][0]:'Scopri '+spreads[draw.length][j])+'" src="'+A[open?i:22][0]+'"></button>'+(open?'<em>'+D[i][2]+'</em><p>'+D[i][4]+'</p>':'')+'</article>'
- }).join('')+'</div><div class="line"><button onclick="deal(draw.length)">Rimescola</button>'+(ids.length<draw.length?'<button onclick="shown=draw.slice();reading()">Scopri tutte</button>':'<button onclick="inspect(draw[0])">Esamina la stesa</button>')+'</div>'
-}
 function reveal(i){if(shown.includes(i))inspect(i);else{shown.push(i);reading()}}
 const titles=['Memoria','Abbinamenti','Indovina']
-let variant=0,count=6,deck=[],exposed=[],quiz=[],round=0,answer=-1,score=0,waitPair=0
+let gameOrder=[],variant=0,count=6,deck=[],exposed=[],quiz=[],round=0,answer=-1,score=0,waitPair=0
 function game(v=variant,n=count){
  clearTimeout(waitPair)
  variant=v;count=n;pairs=shuf(all).slice(0,n);deck=shuf(pairs.concat(pairs))
  matched=[];exposed=[];tries=round=score=0;left=right=answer=-1
  quiz=pairs.map(i=>shuf([i,...shuf(all.filter(x=>x!==i)).slice(0,3)]))
- ids=shuf(pairs);games()
+ ids=gameOrder=shuf(pairs);games()
 }
 function games(msg=''){
  if(!pairs.length)return game()

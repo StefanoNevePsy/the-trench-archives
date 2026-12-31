@@ -5,7 +5,7 @@
 dialog{background:radial-gradient(ellipse at 30% 45%,#3b2920,#131012 70%);color:inherit;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto}dialog[open]{display:flex;align-items:center}body:has(dialog[open]){overflow:hidden}.viewer{display:flex;align-items:center;justify-content:center;gap:6vw;margin:auto;width:100%;padding:28px 3%}.stage{perspective:1400px;width:min(42vw,46vh);touch-action:none;cursor:grab}.stage:active{cursor:grabbing}#card{width:100%;aspect-ratio:7/12;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.18,.75,.19,1);position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:4%;backface-visibility:hidden;transform:translateZ(1px);box-shadow:0 0 0 1px #bc915d,0 18px 34px #000b}canvas+canvas{transform:rotateY(180deg) translateZ(1px)}aside{width:min(41vw,425px);text-align:left;z-index:2}aside .line{justify-content:flex-start}label{display:flex;justify-content:space-between;margin:12px auto}input{width:58%;accent-color:#e4b979}aside h2{font-size:34px}em{color:#f3c778}.x{position:fixed;top:10px;right:12px;z-index:10}hr{border:none;border-top:1px solid #8a624b;margin:18px auto}.mode{font-size:15px}.mode button{padding:9px}
 @media(max-width:720px){body{font-size:15px}main{padding:8px 10px 50px}header{padding-top:18px}button,select{padding:10px}.shelf{grid-template-columns:repeat(3,1fr);gap:17px 5%}#case{padding:5% 2% 7%}.viewer{flex-direction:column;gap:25px;padding:24px 12px 38px}.stage{width:min(57vw,29svh)}aside{width:96%}aside h2{font-size:25px;margin:6px auto}aside p{margin:9px auto}.draw p{font-size:13px}.draw small{letter-spacing:0;font-size:10px}.draw article{width:31%}.draw article:only-child{width:60%}.tag{letter-spacing:1px}#doors img{width:80%}.line{gap:5px}.mode button{font-size:14px}dialog[open]{align-items:flex-start}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button></nav></header><main></main>
+<header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button><button onclick="page(3)">Atlante</button></nav></header><main></main>
 <dialog><button class="x" onclick="dlg.close()">Chiudi ×</button><div class="viewer"><div class="stage"><div id="card"><canvas></canvas><canvas></canvas></div></div><aside><small id="meta"></small><h2 id="name"></h2>
 <div class="line mode"><button onclick="step(-1)" aria-label="Precedente">←</button><button onclick="flip()">Gira</button><button id="mode" onclick="switchMode()">Muovi luce</button><button onclick="reset()">Centra</button><button onclick="step(1)" aria-label="Successiva">→</button></div>
 <p id="hint"></p><label>Riflesso<input id="power" type="range" min="0" max="100" value="60"></label><label>Rilievo<input id="height" type="range" min="0" max="100" value="55"></label><label>Zoom<input id="zoom" type="range" min="75" max="150" value="100"></label>
@@ -14,10 +14,11 @@ dialog{background:radial-gradient(ellipse at 30% 45%,#3b2920,#131012 70%);color:
 const D=DECK,A=ASSETS,$=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),card=$('#card'),stage=$('.stage'),all=D.map((_,i)=>i),shuf=a=>{a=[...a];for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 let opened=false,section=0,group=0,pg=0,ids=all,current=0,draw=[],shown=[],pairs=[],left=-1,right=-1,matched=[],tries=0
 function page(s){
- section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s))
+ window.scrollTo(0,0);section=s;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===s))
  if(!s)gallery()
  else if(s===1){if(!draw.length)deal(3);else reading()}
- else games()
+ else if(s===2){if(pairs.length)ids=gameOrder;games()}
+ else atlasPage()
 }
 function gallery(){
 ids=all.filter(i=>!group||D[i][6]===group-1)

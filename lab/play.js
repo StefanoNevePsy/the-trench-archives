@@ -34,6 +34,7 @@ function backAction(){
  if(atlas.open)atlas.close()
  else if(dlg.classList.contains('solo'))focusView(false)
  else if(dlg.open)dlg.close()
+ else if(section===3&&chapter&&draw.length)page(1)
  else if(section)page(0)
  else if(opened)doors()
  else return false
@@ -58,22 +59,15 @@ window.onkeydown=e=>{
 }
 const spreads={1:['Focus'],3:['Situazione','Ostacolo','Risorsa'],5:['Radici','Presente','Tensione','Alleato','Prossimo passo']}
 function deal(n){draw=shuf(all).slice(0,n);shown=[];reading()}
-function reading(){
- ids=draw.filter(i=>shown.includes(i))
- main.innerHTML='<h2>Il tavolo di lettura</h2><p>Pensa a una situazione e scopri le carte. Le domande sono spunti di riflessione.</p><div class="line">'+[1,3,5].map(n=>'<button class="'+(draw.length===n?'on':'')+'" onclick="deal('+n+')">'+n+(n===1?' carta':' carte')+'</button>').join('')+'</div><div class="draw">'+draw.map((i,j)=>{
- let open=shown.includes(i)
- return '<article><small>'+spreads[draw.length][j]+'</small><button onclick="reveal('+i+')"><img alt="'+(open?D[i][0]:'Scopri '+spreads[draw.length][j])+'" src="'+A[open?i:22][0]+'"></button>'+(open?'<em>'+D[i][2]+'</em><p>'+D[i][4]+'</p>':'')+'</article>'
- }).join('')+'</div><div class="line"><button onclick="deal(draw.length)">Rimescola</button>'+(ids.length<draw.length?'<button onclick="shown=draw.slice();reading()">Scopri tutte</button>':'<button onclick="inspect(draw[0])">Esamina la stesa</button>')+'</div>'
-}
 function reveal(i){if(shown.includes(i))inspect(i);else{shown.push(i);reading()}}
 const titles=['Memoria','Abbinamenti','Indovina']
-let variant=0,count=6,deck=[],exposed=[],quiz=[],round=0,answer=-1,score=0,waitPair=0
+let gameOrder=[],variant=0,count=6,deck=[],exposed=[],quiz=[],round=0,answer=-1,score=0,waitPair=0
 function game(v=variant,n=count){
  clearTimeout(waitPair)
  variant=v;count=n;pairs=shuf(all).slice(0,n);deck=shuf(pairs.concat(pairs))
  matched=[];exposed=[];tries=round=score=0;left=right=answer=-1
  quiz=pairs.map(i=>shuf([i,...shuf(all.filter(x=>x!==i)).slice(0,3)]))
- ids=shuf(pairs);games()
+ ids=gameOrder=shuf(pairs);games()
 }
 function games(msg=''){
  if(!pairs.length)return game()

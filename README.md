@@ -1,7 +1,11 @@
 # the-trench-archives
 The Trench Archives · 22 arcani interattivi in Three.js ispirati alla lore dei Twenty One Pilots. Progetto fan non ufficiale.
 
-## Edizione XIII
+## Edizione XIV · Atlante
+
+Il catalogo dei 22 arcani permette di cercare nomi, numeri romani, temi e simboli. La guida illustra le stese da una, tre e cinque carte e un esempio commentato. Ogni carta ha una scheda con scena, interpretazione, ombra, domanda e azione. Nella stesa si aggiunge una domanda sulla posizione. Il pannello Materiali mantiene le regolazioni grafiche.
+
+Le descrizioni originali in italiano si trovano in `lab/entries.json`, nello stesso ordine degli arcani di `data.json`. Il generatore controlla il numero delle schede e i quattro testi prima di assemblare il sito o il file offline.
 
 Apri la teca, seleziona un arcano e ruota la carta per esplorare i dettagli. Su dispositivi meno potenti puoi scegliere il profilo Risparmio. La scena 3D richiede WebGL 2.
 
@@ -14,7 +18,7 @@ Dalla radice del progetto esegui `python3 -m http.server 8080` e apri http://loc
 Dalla cartella `lab`:
 
 - `node make.cjs --web` rigenera `index.html` per il sito statico.
-- `node make.cjs` genera `Trench-XIII.html`, la versione autonoma per uso offline.
+- `node make.cjs` genera `Trench-XIV.html`, la versione autonoma per uso offline.
 
 [Guida, crediti e materiali](lab/Guida-XII.md) · [Licenza Three.js](lab/LICENSE)
 
