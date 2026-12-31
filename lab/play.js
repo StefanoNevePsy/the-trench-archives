@@ -13,7 +13,7 @@ function focusView(on=!dlg.classList.contains('solo')){
   nativeView=false
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  }
- if(on)cardNav.reset()
+ if(on){cardNav.reset();tool(0)}else cardNav.stopGesture()
  resize()
 }
 document.addEventListener('fullscreenchange',()=>{if(nativeView&&!document.fullscreenElement)focusView(false)})

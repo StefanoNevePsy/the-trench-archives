@@ -26,7 +26,7 @@ Dalla cartella `lab`:
 
 [Apri la teca](https://stefanonevepsy.github.io/the-trench-archives/) e scegli un arcano. **Solo carta** nasconde i pannelli e attiva lo schermo intero quando il browser lo permette. **Comandi** riapre gli strumenti.
 
-- Trascina per inclinare, usa la rotella o il pizzico per ingrandire. Trascina con due dita o con Maiusc per spostare la vista. Doppio tocco per ingrandire o centrare. Tieni premuto per mezzo secondo e rilascia per girare la carta.
+- Trascina per inclinare, usa la rotella o il pizzico per ingrandire. Trascina con due dita o con Maiusc per spostare la vista. Doppio tocco per ingrandire o centrare. Tocca una volta per girare la carta. In modalità Inclina, un gesto orizzontale ampio o rapido gira la carta seguendo il dito. Il pulsante Dorso / Fronte rimane disponibile anche in Solo carta.
 - F attiva la vista immersiva, G gira la carta, I, L e S selezionano inclinazione, luce e spostamento. Le frecce cambiano carta o ripiano. Usa + e − per lo zoom, Maiusc con le frecce per spostare e 0 per centrare.
 - Lettura offre stese da una, tre o cinque carte. Giochi comprende Memoria, Abbinamenti e Indovina. I record sono locali e distinti per modalità e lunghezza.
 - Mappa apre la pianta ingrandibile di Dema appesa alla parete. Immagine originale [DMAORG](https://www.dmaorg.info/found/15398642_14/img/6629097cc6e3/_ti_su_p.png) dall’[archivio di Clancy](https://www.dmaorg.info/found/15398642_14/clancy.php), esclusa dalle texture CC0.

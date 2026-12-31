@@ -527,7 +527,13 @@ return ray.intersectObjects(vit.slots.filter(f=>f.parent.visible),false)[0]?.obj
 }
 function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  const held=new Map();let moved=false,manual=false,px=0,py=0
- let lastTap=null,downAt=0
+ let lastTap=null,downAt=0,timer=0,origin=null,canTurn=false,second=false
+ function cancelTap(){clearTimeout(timer);lastTap=null;second=false}
+ function stopGesture(){cancelTap();held.clear();canTurn=false}
+ if(node===box){
+  dlg.addEventListener('close',stopGesture)
+  window.addEventListener('blur',stopGesture)
+ }
  node.style.touchAction='none'
  function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit);if(node.id==='mapView')node.firstElementChild.style.transform='translate('+px*50+'%,'+(-py*50)+'%) scale('+value()+')'}
  function zoom(z,x=0,y=0){let a=value();set(z);let k=value()/a;px=x+(px-x)*k;py=y+(py-y)*k;sync();draw()}
@@ -537,25 +543,59 @@ function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  if(e.shiftKey&&value()>1){pan(-e.deltaX||-d,0);return}
  zoom(value()*Math.exp(-d*(e.ctrlKey?.009:.0016)),...local(e.clientX,e.clientY))}
  node.oncontextmenu=e=>e.preventDefault()
- node.onpointerdown=e=>{if(e.target.closest('button,#bar'))return;node.setPointerCapture(e.pointerId)
- if(!held.size){downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()}else {moved=true;manual=true}
- held.set(e.pointerId,[e.clientX,e.clientY])}
- node.onpointermove=e=>{let old=held.get(e.pointerId);if(!old){hover?.(e);return}
- let x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
- if(!moved&&Math.hypot(dx,dy)<4)return;moved=true
- if(held.size===2){let b=[...held].find(([id])=>id!==e.pointerId)[1],prev=Math.hypot(old[0]-b[0],old[1]-b[1]);zoom(value()*Math.hypot(x-b[0],y-b[1])/Math.max(1,prev),...local((old[0]+b[0])/2,(old[1]+b[1])/2));pan(dx/2,dy/2)}
- else if(manual)pan(dx,dy);else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
- held.set(e.pointerId,[x,y])}
- node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size){
- if(node!==box)return tap(e)
- let t=performance.now()
- if(t-downAt>450){lastTap=null;flip();return}
- if(lastTap&&t-lastTap.t<330&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<35){
- zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));lastTap=null
- }else lastTap={t,x:e.clientX,y:e.clientY}
-}}
- node.onlostpointercapture=node.onpointercancel=e=>held.delete(e.pointerId)
- return {zoom,pan,reset(){lastTap=null;px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
+ node.onpointerdown=e=>{
+  if(e.target.closest('button,#bar')){cancelTap();return}
+  node.setPointerCapture(e.pointerId)
+  if(!held.size){
+   downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()
+   origin=[e.clientX,e.clientY]
+   canTurn=node===box&&!manual&&!e.altKey&&mode===0
+   second=!!lastTap&&downAt-lastTap.t<=310&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<38
+   clearTimeout(timer);lastTap=null
+  }else{
+   cancelTap();moved=true;manual=true;canTurn=false
+  }
+  held.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ node.onpointermove=e=>{
+  const old=held.get(e.pointerId)
+  if(!old){hover?.(e);return}
+  const x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
+  if(!moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?11:4))return
+  moved=true
+  if(held.size===2){
+   const b=[...held].find(([id])=>id!==e.pointerId)[1]
+   const prev=Math.hypot(old[0]-b[0],old[1]-b[1])
+   if(prev>12)zoom(value()*Math.hypot(x-b[0],y-b[1])/prev,...local((old[0]+b[0])/2,(old[1]+b[1])/2))
+   pan(dx/2,dy/2)
+  }else if(held.size===1){
+   if(manual)pan(dx,dy)
+   else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
+  }
+  held.set(e.pointerId,[x,y])
+ }
+ node.onpointerup=e=>{
+  if(!held.delete(e.pointerId)||held.size)return
+  const t=performance.now(),dx=e.clientX-origin[0],dy=e.clientY-origin[1]
+  if(node!==box){if(!moved)tap(e);return}
+  const distance=Math.abs(dx),elapsed=t-downAt
+  const threshold=clamp(node.clientWidth*.29,76,155)
+  if(canTurn&&distance>Math.abs(dy)*1.65&&
+    (distance>=threshold||(distance>=55&&elapsed<260))){
+   flip(Math.sign(dx));return
+  }
+  if(moved||e.button!==0||e.shiftKey||e.altKey)return
+  if(second){
+   zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));cancelTap();return
+  }
+  if(elapsed>450){flip();return}
+  lastTap={t,x:e.clientX,y:e.clientY}
+  timer=setTimeout(()=>{cancelTap();if(dlg.open)flip()},310)
+ }
+ node.onlostpointercapture=node.onpointercancel=e=>{
+  if(held.has(e.pointerId))stopGesture()
+ }
+ return {zoom,pan,stopGesture,reset(){stopGesture();px=py=0},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
 }
 let cabNav,dragPan=false
 function cabDrag(){dragPan=!dragPan;$('#panCab').classList.toggle('on',dragPan);$('#panCab').textContent=dragPan?'Sposta ✓':'Sposta'}
@@ -585,7 +625,7 @@ let v=$('#vault');$('#load')?.remove();fitCab();bindCab(v);loading=false
 }catch(e){console.error(e);cabFail=true;oldGallery()}
 }
 const baseInspect=inspect
-inspect=async i=>{if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:-.22,b:.55,f:0});Object.assign(target,coords);$('#zoom').value=100;tool(0)}await baseInspect(i)}
+inspect=async i=>{cardNav.stopGesture();if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:-.22,b:.55,f:0});Object.assign(target,coords);$('#zoom').value=100;tool(0)}await baseInspect(i)}
 const closeDetail=dlg.onclose
 dlg.onclose=()=>{closeDetail();if(!section&&!cabFail){pg=Math.floor(Math.max(0,ids.indexOf(current))/sizeCab());gallery()}}
 compact.onchange=()=>{if(!section&&!dlg.open){pg=0;gallery()}}

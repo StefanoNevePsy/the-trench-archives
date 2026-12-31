@@ -86,3 +86,11 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .returnCard{border-radius:24px;padding:10px 16px;font-size:15px;margin-top:8px;color:var(--honey)}
 .returnCard:hover{color:var(--ink)}
+#soloFlip{display:none}
+.solo #soloFlip{display:block;position:absolute;z-index:5;right:6px;top:max(env(safe-area-inset-top),6px);background:#1a1414c9;border:1px solid #aa8557a6;border-radius:10px;color:#ffebbe;min-width:76px;font-size:15px}
+#studio .turnCard,#focusCard,#bar button{min-height:44px}
+#studio .turnCard{touch-action:manipulation}
+#bar{max-width:calc(100% - 8px);align-items:center}
+#bar button{flex:1}
+@media(max-width:400px){#bar button{font-size:14px;padding:8px 9px}}
+@media(max-width:345px){#bar button{font-size:13px;padding:8px 6px}}

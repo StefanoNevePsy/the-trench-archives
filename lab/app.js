@@ -2,7 +2,12 @@ let mode=0,show=false,opaque=false,renderer,scene,cam,obj,key,fill,desk,shadow,e
 const T=THREE,box=$('#studio'),num=k=>+$('#'+k).value/100,clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),coords={x:0,y:0,a:-.22,b:.55,f:0},target={...coords},pointers=new Map(),settings=['accent','power','frame','height','rough','wear','quality','preset'],U={}
 for(let k of ['accent','frame','rough','wear','show'])U[k]={value:0}
 function note(msg){$('#note').textContent=msg}
-function status(){note(flat?'Vista 2D':show?'Maschera · lamina':(rev?'Dorso':'Fronte')+'　/　'+['','Eco','Bilanciata','Alta','Ultra'][level])}
+function status(){
+ for(const button of document.querySelectorAll('.turnCard')){
+  button.textContent=rev?'Fronte':'Dorso'
+  button.setAttribute('aria-label',rev?'Mostra il fronte':'Mostra il dorso')
+ }
+ note(flat?'Vista 2D':show?'Maschera · lamina':(rev?'Dorso':'Fronte')+'　/　'+['','Eco','Bilanciata','Alta','Ultra'][level])}
 function save(){try{localStorage.setItem('trench7',JSON.stringify(settings.map(k=>$('#'+k).value)))}catch{}}
 try{let stored=JSON.parse(localStorage.getItem('trench7'));if(stored)settings.forEach((k,i)=>$('#'+k).value=stored[i])}catch{}
 function defaults(){settings.slice(0,6).forEach(k=>$('#'+k).value=$('#'+k).defaultValue);opaque=show=false;update()}
@@ -71,16 +76,22 @@ for(let k in coords){let delta=target[k]-coords[k];if(Math.abs(delta)>.001&&!mat
 let {x,y,a,b,f}=coords;obj.rotation.order='YXZ';obj.rotation.set(x,y+f,0);obj.scale.setScalar(num('zoom'));key.position.set(a*6,b*6,4);shadow.position.x=-a*1.1;shadow.position.y=-b*.95;shadow.scale.set(Math.max(.12,Math.abs(Math.cos(y+f)))*num('zoom'),Math.cos(x)*num('zoom'),1)
 renderer.render(scene,cam);if(more)render()}
 let rev=false
-function reset(){cardNav.reset();rev=false;Object.assign(target,{x:0,y:0,a:-.22,b:.55,f:0});$('#zoom').value=100;tool(0);if(flat)flat.src=A[current][1];status();render()}
+function reset(){cardNav.reset();coords.f-=Math.round(coords.f/(2*Math.PI))*2*Math.PI;rev=false;Object.assign(target,{x:0,y:0,a:-.22,b:.55,f:0});$('#zoom').value=100;tool(0);if(flat)flat.src=A[current][1];status();render()}
 function tool(m){mode=m;$('#moveCard').classList.toggle('on',m===2);$('#lamp').classList.toggle('on',m===1);$('#tilt').classList.toggle('on',!m)}
-function flip(){rev=!rev;target.f=rev?Math.PI:0;if(flat)flat.src=A[rev?22+D[current][6]:current][1];status();render()}
+function flip(direction=0){
+ cardNav.stopGesture()
+ rev=!rev
+ // A swipe continues the rotation the finger started, in either direction.
+ target.f+=Math.PI*(direction||(rev?1:-1))
+ target.x=target.y=0
+ if(flat)flat.src=A[rev?22+D[current][6]:current][1];status();render()}
 function mask(){show=!show;update()}
 function compare(){opaque=!opaque;show=false;update()}
 function step(d){inspect(ids[(ids.indexOf(current)+d+ids.length)%ids.length])}
 async function inspect(i){
 let stamp=++serial;current=i;let [name,arc,key,text,ask,no,r]=D[i]
 $('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;describe(i)
-if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;note('Preparazione materiali…')
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;status();note('Preparazione materiali…')
 try{
 if(flat){flat.src=A[i][1];status();return}
 if(renderer)renderer.domElement.style.visibility='hidden'

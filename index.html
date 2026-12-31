@@ -67,7 +67,7 @@ dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);backgroun
 @media(max-width:760px){dialog[open]{display:block}#studio{height:61svh}aside{height:auto;padding:19px;border:none}aside h2{font-size:26px;margin:6px 0 12px}#bar{bottom:6px}#bar button{padding:8px 13px}#note{font-size:9px;left:9px;top:12px}#options button{font-size:14px}#case:has(#doors:not(.open)){height:52svh}#doors img{width:92%}}
 </style>
 <dialog aria-label="Esamina carta"><button id="focusCard" onclick="focusView()" aria-pressed="false">⛶ Solo carta</button><button class="x" onclick="dlg.close()">Chiudi ×</button>
-<div id="studio"><div id="note"></div><div id="bar"><button id="tilt" class="on" onclick="tool(0)">Inclina</button><button id="lamp" onclick="tool(1)">Luce</button><button id="moveCard" onclick="tool(2)">Sposta</button><button onclick="flip()">Gira</button><button onclick="reset()">Centra</button></div></div>
+<div id="studio"><button id="soloFlip" class="turnCard" onclick="flip()">Dorso</button><div id="note"></div><div id="bar"><button id="tilt" class="on" onclick="tool(0)">Inclina</button><button id="lamp" onclick="tool(1)">Luce</button><button id="moveCard" onclick="tool(2)">Sposta</button><button class="turnCard" onclick="flip()">Dorso</button><button onclick="reset()">Centra</button></div></div>
 <aside><small id="meta"></small><h2 id="name"></h2>
 <div id="options"><button onclick="step(-1)" aria-label="Carta precedente">←</button><button id="tab-meaning" onclick="panel('meaning')">Scheda</button><button id="tab-finish" onclick="panel('finish')">Materiali</button><button onclick="step(1)" aria-label="Carta successiva">→</button></div>
 <section id="meaning"></section><section id="finish" hidden><div class="line"><button id="compare" onclick="compare()">Solo inchiostro</button><button id="showMask" onclick="mask()">Maschera</button></div>
@@ -82,7 +82,7 @@ dialog[open]{display:grid;grid-template-columns:1fr minmax(355px,32vw);backgroun
 <label>Rilievo<input id="height" type="range" min="0" max="100" value="42"></label>
 <label>Micrograffi<input id="wear" type="range" min="0" max="100" value="32"></label>
 <button onclick="defaults()">Ripristina materiali</button></details>
-<hr><p style="font-size:13px">Tieni premuto e rilascia per girare. Doppio tocco per ingrandire o tornare al centro. F per lo schermo intero, G per girare, frecce per cambiare carta e 0 per centrare. Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></section></aside></dialog>
+<hr><p style="font-size:13px">Tocca una volta per girare la carta. In modalità Inclina puoi anche scorrere in orizzontale per girarla, o trascinare di poco per inclinarla. Doppio tocco per ingrandire o tornare al centro. F per lo schermo intero, G per girare, frecce per cambiare carta e 0 per centrare. Trascina per inclinare la carta o muovere la luce. Usa la rotella o due dita per lo zoom. Sposta consente di esplorare i dettagli ingranditi.</p></section></aside></dialog>
 <style>[hidden]{display:none!important}
 :root{--honey:#edc885;--ink:#1b1211;--rule:#d8aa603d;--vellum:#f6e8cd}
 button,select,summary{touch-action:manipulation}
@@ -171,6 +171,14 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .returnCard{border-radius:24px;padding:10px 16px;font-size:15px;margin-top:8px;color:var(--honey)}
 .returnCard:hover{color:var(--ink)}
+#soloFlip{display:none}
+.solo #soloFlip{display:block;position:absolute;z-index:5;right:6px;top:max(env(safe-area-inset-top),6px);background:#1a1414c9;border:1px solid #aa8557a6;border-radius:10px;color:#ffebbe;min-width:76px;font-size:15px}
+#studio .turnCard,#focusCard,#bar button{min-height:44px}
+#studio .turnCard{touch-action:manipulation}
+#bar{max-width:calc(100% - 8px);align-items:center}
+#bar button{flex:1}
+@media(max-width:400px){#bar button{font-size:14px;padding:8px 9px}}
+@media(max-width:345px){#bar button{font-size:13px;padding:8px 6px}}
 </style><script>/*The MIT License
 
 Copyright © 2010-2024 three.js authors
@@ -4057,7 +4065,12 @@ const MAPS=["lab/maps/Fingerprints009.webp","lab/maps/Scratches005.webp","lab/ma
 const T=THREE,box=$('#studio'),num=k=>+$('#'+k).value/100,clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),coords={x:0,y:0,a:-.22,b:.55,f:0},target={...coords},pointers=new Map(),settings=['accent','power','frame','height','rough','wear','quality','preset'],U={}
 for(let k of ['accent','frame','rough','wear','show'])U[k]={value:0}
 function note(msg){$('#note').textContent=msg}
-function status(){note(flat?'Vista 2D':show?'Maschera · lamina':(rev?'Dorso':'Fronte')+'　/　'+['','Eco','Bilanciata','Alta','Ultra'][level])}
+function status(){
+ for(const button of document.querySelectorAll('.turnCard')){
+  button.textContent=rev?'Fronte':'Dorso'
+  button.setAttribute('aria-label',rev?'Mostra il fronte':'Mostra il dorso')
+ }
+ note(flat?'Vista 2D':show?'Maschera · lamina':(rev?'Dorso':'Fronte')+'　/　'+['','Eco','Bilanciata','Alta','Ultra'][level])}
 function save(){try{localStorage.setItem('trench7',JSON.stringify(settings.map(k=>$('#'+k).value)))}catch{}}
 try{let stored=JSON.parse(localStorage.getItem('trench7'));if(stored)settings.forEach((k,i)=>$('#'+k).value=stored[i])}catch{}
 function defaults(){settings.slice(0,6).forEach(k=>$('#'+k).value=$('#'+k).defaultValue);opaque=show=false;update()}
@@ -4126,16 +4139,22 @@ for(let k in coords){let delta=target[k]-coords[k];if(Math.abs(delta)>.001&&!mat
 let {x,y,a,b,f}=coords;obj.rotation.order='YXZ';obj.rotation.set(x,y+f,0);obj.scale.setScalar(num('zoom'));key.position.set(a*6,b*6,4);shadow.position.x=-a*1.1;shadow.position.y=-b*.95;shadow.scale.set(Math.max(.12,Math.abs(Math.cos(y+f)))*num('zoom'),Math.cos(x)*num('zoom'),1)
 if(dlg.open)renderer.render(scene,cam);if(more)render()}
 let rev=false
-function reset(){cardNav.reset();rev=false;Object.assign(target,{x:0,y:0,a:-.22,b:.55,f:0});$('#zoom').value=100;tool(0);if(flat)flat.src=A[current][1];status();render()}
+function reset(){cardNav.reset();coords.f-=Math.round(coords.f/(2*Math.PI))*2*Math.PI;rev=false;Object.assign(target,{x:0,y:0,a:-.22,b:.55,f:0});$('#zoom').value=100;tool(0);if(flat)flat.src=A[current][1];status();render()}
 function tool(m){mode=m;$('#moveCard').classList.toggle('on',m===2);$('#lamp').classList.toggle('on',m===1);$('#tilt').classList.toggle('on',!m)}
-function flip(){rev=!rev;target.f=rev?Math.PI:0;if(flat)flat.src=A[rev?22+D[current][6]:current][1];status();render()}
+function flip(direction=0){
+ cardNav.stopGesture()
+ rev=!rev
+ // A swipe continues the rotation the finger started, in either direction.
+ target.f+=Math.PI*(direction||(rev?1:-1))
+ target.x=target.y=0
+ if(flat)flat.src=A[rev?22+D[current][6]:current][1];status();render()}
 function mask(){show=!show;update()}
 function compare(){opaque=!opaque;show=false;update()}
 function step(d){inspect(ids[(ids.indexOf(current)+d+ids.length)%ids.length])}
 async function inspect(i){
 let stamp=++serial;current=i;let [name,arc,key,text,ask,no,r]=D[i]
 $('#meta').textContent=no+'　·　'+arc;$('#name').textContent=name;describe(i)
-if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;note('Preparazione materiali…')
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('aside').scrollTop=0;rev=false;target.f=coords.f=0;status();note('Preparazione materiali…')
 try{
 if(flat){flat.src=A[i][1];status();return}
 if(renderer)renderer.domElement.style.visibility='hidden'
@@ -4675,7 +4694,13 @@ return ray.intersectObjects(vit.slots.filter(f=>f.parent.visible),false)[0]?.obj
 }
 function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  const held=new Map();let moved=false,manual=false,px=0,py=0
- let lastTap=null,downAt=0
+ let lastTap=null,downAt=0,timer=0,origin=null,canTurn=false,second=false
+ function cancelTap(){clearTimeout(timer);lastTap=null;second=false}
+ function stopGesture(){cancelTap();held.clear();canTurn=false}
+ if(node===box){
+  dlg.addEventListener('close',stopGesture)
+  window.addEventListener('blur',stopGesture)
+ }
  node.style.touchAction='none'
  function sync(){let limit=Math.max(0,value()-1);px=clamp(px,-limit,limit);py=clamp(py,-limit,limit);if(node.id==='mapView')node.firstElementChild.style.transform='translate('+px*50+'%,'+(-py*50)+'%) scale('+value()+')'}
  function zoom(z,x=0,y=0){let a=value();set(z);let k=value()/a;px=x+(px-x)*k;py=y+(py-y)*k;sync();draw()}
@@ -4685,25 +4710,59 @@ function navigation(node,camFn,value,set,draw,rotate,tap,forced,hover){
  if(e.shiftKey&&value()>1){pan(-e.deltaX||-d,0);return}
  zoom(value()*Math.exp(-d*(e.ctrlKey?.009:.0016)),...local(e.clientX,e.clientY))}
  node.oncontextmenu=e=>e.preventDefault()
- node.onpointerdown=e=>{if(e.target.closest('button,#bar'))return;node.setPointerCapture(e.pointerId)
- if(!held.size){downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()}else {moved=true;manual=true}
- held.set(e.pointerId,[e.clientX,e.clientY])}
- node.onpointermove=e=>{let old=held.get(e.pointerId);if(!old){hover?.(e);return}
- let x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
- if(!moved&&Math.hypot(dx,dy)<4)return;moved=true
- if(held.size===2){let b=[...held].find(([id])=>id!==e.pointerId)[1],prev=Math.hypot(old[0]-b[0],old[1]-b[1]);zoom(value()*Math.hypot(x-b[0],y-b[1])/Math.max(1,prev),...local((old[0]+b[0])/2,(old[1]+b[1])/2));pan(dx/2,dy/2)}
- else if(manual)pan(dx,dy);else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
- held.set(e.pointerId,[x,y])}
- node.onpointerup=e=>{if(!held.delete(e.pointerId))return;if(!moved&&!held.size){
- if(node!==box)return tap(e)
- let t=performance.now()
- if(t-downAt>450){lastTap=null;flip();return}
- if(lastTap&&t-lastTap.t<330&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<35){
- zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));lastTap=null
- }else lastTap={t,x:e.clientX,y:e.clientY}
-}}
- node.onlostpointercapture=node.onpointercancel=e=>held.delete(e.pointerId)
- return {zoom,pan,reset(){lastTap=null;px=py=0;held.clear()},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
+ node.onpointerdown=e=>{
+  if(e.target.closest('button,#bar')){cancelTap();return}
+  node.setPointerCapture(e.pointerId)
+  if(!held.size){
+   downAt=performance.now();moved=false;manual=e.button!==0||e.shiftKey||forced()
+   origin=[e.clientX,e.clientY]
+   canTurn=node===box&&!manual&&!e.altKey&&mode===0
+   second=!!lastTap&&downAt-lastTap.t<=310&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<38
+   clearTimeout(timer);lastTap=null
+  }else{
+   cancelTap();moved=true;manual=true;canTurn=false
+  }
+  held.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ node.onpointermove=e=>{
+  const old=held.get(e.pointerId)
+  if(!old){hover?.(e);return}
+  const x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1]
+  if(!moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?11:4))return
+  moved=true
+  if(held.size===2){
+   const b=[...held].find(([id])=>id!==e.pointerId)[1]
+   const prev=Math.hypot(old[0]-b[0],old[1]-b[1])
+   if(prev>12)zoom(value()*Math.hypot(x-b[0],y-b[1])/prev,...local((old[0]+b[0])/2,(old[1]+b[1])/2))
+   pan(dx/2,dy/2)
+  }else if(held.size===1){
+   if(manual)pan(dx,dy)
+   else rotate(dx/node.clientWidth,dy/node.clientHeight,e)
+  }
+  held.set(e.pointerId,[x,y])
+ }
+ node.onpointerup=e=>{
+  if(!held.delete(e.pointerId)||held.size)return
+  const t=performance.now(),dx=e.clientX-origin[0],dy=e.clientY-origin[1]
+  if(node!==box){if(!moved)tap(e);return}
+  const distance=Math.abs(dx),elapsed=t-downAt
+  const threshold=clamp(node.clientWidth*.29,76,155)
+  if(canTurn&&distance>Math.abs(dy)*1.65&&
+    (distance>=threshold||(distance>=55&&elapsed<260))){
+   flip(Math.sign(dx));return
+  }
+  if(moved||e.button!==0||e.shiftKey||e.altKey)return
+  if(second){
+   zoom(value()>1.05?1:1.9,...local(e.clientX,e.clientY));cancelTap();return
+  }
+  if(elapsed>450){flip();return}
+  lastTap={t,x:e.clientX,y:e.clientY}
+  timer=setTimeout(()=>{cancelTap();if(dlg.open)flip()},310)
+ }
+ node.onlostpointercapture=node.onpointercancel=e=>{
+  if(held.has(e.pointerId))stopGesture()
+ }
+ return {zoom,pan,stopGesture,reset(){stopGesture();px=py=0},project(){sync();let c=camFn();c.updateProjectionMatrix();c.projectionMatrix.elements[8]=-px;c.projectionMatrix.elements[9]=-py;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
 }
 let cabNav,dragPan=false
 function cabDrag(){dragPan=!dragPan;$('#panCab').classList.toggle('on',dragPan);$('#panCab').textContent=dragPan?'Sposta ✓':'Sposta'}
@@ -4733,7 +4792,7 @@ let v=$('#vault');$('#load')?.remove();fitCab();bindCab(v);loading=false
 }catch(e){console.error(e);cabFail=true;oldGallery()}
 }
 const baseInspect=inspect
-inspect=async i=>{if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:-.22,b:.55,f:0});Object.assign(target,coords);$('#zoom').value=100;tool(0)}await baseInspect(i)}
+inspect=async i=>{cardNav.stopGesture();if(!dlg.open){cardNav.reset();Object.assign(coords,{x:0,y:0,a:-.22,b:.55,f:0});Object.assign(target,coords);$('#zoom').value=100;tool(0)}await baseInspect(i)}
 const closeDetail=dlg.onclose
 dlg.onclose=()=>{closeDetail();if(!section&&!cabFail){pg=Math.floor(Math.max(0,ids.indexOf(current))/sizeCab());gallery()}}
 compact.onchange=()=>{if(!section&&!dlg.open){pg=0;gallery()}}
@@ -4797,7 +4856,7 @@ function describe(i){
 const guides=[
  ['Da dove iniziare',`<p>Formula una domanda che lasci spazio a più risposte. «Che cosa mi aiuterebbe a scegliere?» è un buon punto di partenza. Tieni a mente un episodio preciso.</p><p>Scopri una carta. Prima di aprire la scheda, osserva dove cade lo sguardo. Scegli un dettaglio e prova a descriverlo senza interpretarlo. Poi chiediti che cosa ti ricorda della situazione.</p><p>Le letture di questo mazzo sono spunti simbolici originali. Se un’associazione ti sembra forzata, lasciala andare.</p>`],
  ['Una, tre o cinque carte?',`<p><b>Una carta · Focus</b><br>Per mettere a fuoco un solo tema. Scegli una parola che vuoi portare con te durante la giornata.</p><p><b>Tre carte · Situazione, ostacolo, risorsa</b><br>Leggi da sinistra a destra. La prima carta dà il contesto, la seconda mostra un attrito, la terza suggerisce una risposta possibile.</p><p><b>Cinque carte · Radici, presente, tensione, alleato, prossimo passo</b><br>Confronta le prime due per vedere che cosa è cambiato. Leggi la terza insieme alla quarta per capire quale sostegno potrebbe essere utile. Trasforma la quinta in un gesto concreto.</p>`],
- ['Colori, ombra e rovesci',`<p>In questo mazzo l’oro richiama Trench e i Banditos. Il rubino accompagna Clancy, Dema e i Vescovi. Segui i colori come indizi narrativi, senza attribuire loro un valore positivo o negativo.</p><p>Ogni scheda propone una lettura <b>in ombra</b>. Usala per cercare un eccesso, un blocco o una qualità che fatica a emergere. Ad esempio, la cura può diventare invadenza.</p><p>L’app estrae le carte diritte. Se usi un mazzo fisico e una carta compare capovolta, puoi esplorare il lato in ombra. Il comando Gira mostra semplicemente il dorso.</p>`],
+ ['Colori, ombra e rovesci',`<p>In questo mazzo l’oro richiama Trench e i Banditos. Il rubino accompagna Clancy, Dema e i Vescovi. Segui i colori come indizi narrativi, senza attribuire loro un valore positivo o negativo.</p><p>Ogni scheda propone una lettura <b>in ombra</b>. Usala per cercare un eccesso, un blocco o una qualità che fatica a emergere. Ad esempio, la cura può diventare invadenza.</p><p>L’app estrae le carte diritte. Se usi un mazzo fisico e una carta compare capovolta, puoi esplorare il lato in ombra. Il pulsante Dorso mostra il retro della carta.</p>`],
  ['Come collegare le carte',`<p>Cerca un elemento che cambia da un’immagine alla successiva. Dove si sposta la luce? Chi è solo e chi è accompagnato? Che cosa si apre o si chiude?</p><p>Prova a unire le carte in una frase. «Mi trovo qui… Mi trattiene… Posso contare su…». Rileggila pensando a una seconda spiegazione plausibile.</p><p>Chiudi la lettura scegliendo un gesto piccolo e un momento in cui verificare che effetto ha avuto.</p>`]
 ]
 function atlasPage(){
@@ -4862,7 +4921,7 @@ function focusView(on=!dlg.classList.contains('solo')){
   nativeView=false
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  }
- if(on)cardNav.reset()
+ if(on){cardNav.reset();tool(0)}else cardNav.stopGesture()
  resize()
 }
 document.addEventListener('fullscreenchange',()=>{if(nativeView&&!document.fullscreenElement)focusView(false)})
