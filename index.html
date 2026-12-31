@@ -57,6 +57,9 @@ body:has(dialog.solo[open]) > :is(header,main,footer){visibility:hidden}
 .solo #focusCard{opacity:.83}
 #mapView img{position:static;border-radius:0;box-shadow:none}
 #studio,#vault,#mapView{user-select:none;-webkit-touch-callout:none}
+#studio #note{top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:1px}
+@media(max-width:540px){#studio #note{font-size:9px;max-width:calc(100vw - 245px);white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-align:center;top:17px}}
+@media(max-width:335px){#studio #note{display:none}}
 </style>
 <header><small>✦　Arcani maggiori　·　XXII　✦</small><h1>The Trench Archives</h1><nav><button onclick="page(0)">Teca</button><button onclick="page(1)">Lettura</button><button onclick="page(2)">Giochi</button></nav></header><main></main>
 <style>
